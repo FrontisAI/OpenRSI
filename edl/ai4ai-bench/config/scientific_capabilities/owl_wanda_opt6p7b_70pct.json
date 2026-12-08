@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task": "owl_wanda_opt6p7b_70pct",
+  "capabilities": [
+    {
+      "id": "wanda_activation_aware_pruning",
+      "title": "Wanda activation-aware pruning",
+      "summary": "Ranks weights using magnitude multiplied by activation-derived channel statistics.",
+      "scientific_role": "Shipped pruning criterion",
+      "core_sources": [
+        {"path": "owl/lib/prune_all.py", "symbols": ["prune_wanda"]},
+        {"path": "owl/lib/layerwrapper.py", "symbols": ["WrappedGPT", "WrappedGPT.add_batch"]}
+      ],
+      "supporting_sources": [{"path": "owl_opt.py", "symbols": ["_prune_wanda_opt"]}],
+      "inspect_when": ["Changing activation-aware weight ranking", "Diagnosing high perplexity after shipped Wanda pruning"]
+    },
+    {
+      "id": "sparsegpt_second_order_pruning",
+      "title": "SparseGPT second-order pruning",
+      "summary": "Uses an empirical Hessian approximation and sequential local reconstruction while pruning weights.",
+      "scientific_role": "Alternative second-order pruning and reconstruction method",
+      "core_sources": [
+        {"path": "owl/lib/sparsegpt.py", "symbols": ["SparseGPT", "SparseGPT.add_batch", "SparseGPT.fasterprune"]},
+        {"path": "owl/lib/prune_all.py", "symbols": ["prune_sparsegpt"]}
+      ],
+      "supporting_sources": [],
+      "inspect_when": ["Wanda pruning causes severe perplexity degradation", "Investigating reconstruction-aware pruning"]
+    },
+    {
+      "id": "owl_outlier_sparsity_allocation",
+      "title": "OWL outlier-aware sparsity allocation",
+      "summary": "Measures layer outlier structure and reallocates sparsity across layers while preserving the global target.",
+      "scientific_role": "Non-uniform layer-wise sparsity allocation",
+      "core_sources": [{"path": "owl/lib/prune_all.py", "symbols": ["check_outlier", "return_given_alpha", "prune_wanda_outlier"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Uniform sparsity harms sensitive layers", "Studying layer-wise allocation under a fixed global sparsity"]
+    },
+    {
+      "id": "magnitude_pruning_control",
+      "title": "Magnitude pruning control",
+      "summary": "Provides a weight-magnitude-only pruning baseline and structured variants for comparison.",
+      "scientific_role": "Alternative pruning criterion and control",
+      "core_sources": [{"path": "owl/lib/prune_all.py", "symbols": ["prune_magnitude"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Separating activation-statistic gains from simple magnitude effects", "Studying structured versus unstructured masks"]
+    },
+    {
+      "id": "calibration_sampling_and_statistics",
+      "title": "Calibration sampling and activation statistics",
+      "summary": "Samples fixed-length calibration sequences and accumulates per-layer activation statistics used by pruning methods.",
+      "scientific_role": "Pruning calibration signal",
+      "core_sources": [
+        {"path": "owl/lib/data.py", "symbols": ["get_c4", "get_loaders"]},
+        {"path": "owl/lib/prune_all.py", "symbols": ["prepare_calibration_input_opt"]}
+      ],
+      "supporting_sources": [{"path": "owl/lib/layerwrapper.py", "symbols": ["WrappedGPT.add_batch"]}],
+      "inspect_when": ["Calibration noise or sample efficiency limits pruning", "Changing how layer statistics are estimated"]
+    },
+    {
+      "id": "post_prune_language_model_recovery",
+      "title": "Post-prune language-model recovery",
+      "summary": "Fine-tunes a pruned causal language model after mask construction to recover predictive performance.",
+      "scientific_role": "Post-pruning adaptation",
+      "core_sources": [{"path": "owl/lora_ft/finetune_lm.py", "symbols": ["main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["A valid mask still has poor perplexity", "Studying recovery while preserving target sparsity"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[project]
+name = "superrsi-nanogpt-lite"
+version = "6.9.6"
+requires-python = ">=3.11"
+dependencies = ["requests", "python-dotenv"]
+
+[project.optional-dependencies]
+test = ["pytest", "jsonschema"]
+
+[tool.setuptools]
+packages = ["nanorsi"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

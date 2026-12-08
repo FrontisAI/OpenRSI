@@ -1,0 +1,14 @@
+{
+  "model": "deepseek-v4-flash-0731",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "name": "apply_edits",
+      "input": "{\"edits\": [{\"old\": \"mu=0.95, cooldown_frac=0.7)\", \"new\": \"mu=0.95, cooldown_frac=0.8)\"}], \"method\": {\"family\": \"schedule\", \"summary\": \"Change cooldown duration.\", \"tags\": [\"cooldown\"]}], \"note\": \"Extend cooldown.\"}"
+    }
+  ],
+  "usage": {
+    "output_tokens": 13
+  }
+}

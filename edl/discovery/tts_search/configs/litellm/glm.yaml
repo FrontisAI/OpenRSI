@@ -1,0 +1,17 @@
+_target_: litellm.Router
+_convert_: all
+model_list:
+- model_name: glm-5.2
+  litellm_params:
+    model: openai/glm-5.2
+    base_url: ${oc.env:OPENAI_BASE_URL}
+    temperature: 1.0
+    top_p: 0.95
+    max_tokens: 32768
+    timeout: 600
+    num_retries: 10
+    drop_params: true
+    extra_body:
+      reasoning_effort: high
+      thinking:
+        type: enabled

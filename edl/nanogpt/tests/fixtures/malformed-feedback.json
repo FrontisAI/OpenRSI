@@ -1,0 +1,14 @@
+{
+  "model": "deepseek-v4.1-flash-261017",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "name": "commit_decision",
+      "input": "{\"action\": \"replace_remaining\", \"observations\": [{\"node_id\": 2, \"evidence_refs\": [\"eval-screen\", \"eval-repeat\"], \"scope\": \"two evaluations\", \"observation\": \"The repeat matched the screen.\"}], \"plans\": [{\"operation\": \"improve_direction\", \"primary_node\": 1, \"implementation\": \"reuse_recipe\", \"train_steps\": 3110, \"intent_text\": \"Test the parent\\'s recipe with fewer steps.\"}, \"progress\": \"Screen complete.\", \"reason\": \"Compare budgets.\"}"
+    }
+  ],
+  "usage": {
+    "output_tokens": 11
+  }
+}

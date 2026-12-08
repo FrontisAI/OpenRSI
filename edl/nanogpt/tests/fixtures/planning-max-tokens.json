@@ -1,0 +1,15 @@
+{
+  "response": {
+    "model": "glm-5.2",
+    "stop_reason": "max_tokens",
+    "content": [
+      {
+        "type": "text",
+        "text": "synthetic-truncation-marker"
+      }
+    ],
+    "usage": {
+      "output_tokens": 32000
+    }
+  }
+}

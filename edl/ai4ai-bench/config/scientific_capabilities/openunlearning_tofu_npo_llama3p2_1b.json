@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task": "openunlearning_tofu_npo_llama3p2_1b",
+  "capabilities": [
+    {
+      "id": "reference_based_npo",
+      "title": "Reference-based negative preference optimization",
+      "summary": "Suppresses forget-set answers relative to a frozen reference while retaining utility on retain examples.",
+      "scientific_role": "Shipped unlearning objective",
+      "core_sources": [{"path": "open-unlearning/src/trainer/unlearn/npo.py", "symbols": ["NPO", "NPO.compute_loss"]}],
+      "supporting_sources": [{"path": "open-unlearning/configs/trainer/NPO.yaml", "symbols": []}],
+      "inspect_when": ["Changing the forget objective", "Balancing forgetting against retained capability"]
+    },
+    {
+      "id": "reference_free_simnpo",
+      "title": "Reference-free SimNPO",
+      "summary": "Uses length-normalized forget likelihood in a sigmoid objective without a separate reference model.",
+      "scientific_role": "Alternative unlearning objective",
+      "core_sources": [{"path": "open-unlearning/src/trainer/unlearn/simnpo.py", "symbols": ["SimNPO", "SimNPO.compute_loss"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Reference-model cost is limiting", "Studying length normalization or objective saturation"]
+    },
+    {
+      "id": "gradient_difference_unlearning",
+      "title": "Gradient-difference unlearning",
+      "summary": "Combines ascent on forget examples with a retain-set NLL or KL preservation loss.",
+      "scientific_role": "Forget-retain objective decomposition",
+      "core_sources": [{"path": "open-unlearning/src/trainer/unlearn/grad_diff.py", "symbols": ["GradDiff", "GradDiff.compute_retain_loss", "GradDiff.compute_loss"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Studying explicit forget and retain gradients", "Changing retention regularization"]
+    },
+    {
+      "id": "alternate_answer_dpo_unlearning",
+      "title": "Alternate-answer DPO unlearning",
+      "summary": "Prefers alternate responses over original forget answers while retaining normal examples.",
+      "scientific_role": "Preference-based answer replacement",
+      "core_sources": [{"path": "open-unlearning/src/trainer/unlearn/dpo.py", "symbols": ["DPO", "DPO.compute_loss"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Alternate answers are available", "Exploring answer replacement rather than pure suppression"]
+    },
+    {
+      "id": "forget_retain_sampling",
+      "title": "Forget-retain paired sampling",
+      "summary": "Anchors one data stream and randomly pairs examples from the other to construct unlearning batches.",
+      "scientific_role": "Unlearning data coupling",
+      "core_sources": [{"path": "open-unlearning/src/data/unlearn.py", "symbols": ["ForgetRetainDataset", "ForgetRetainDataset.__getitem__"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing forget-retain balance or sampling variance", "Investigating retention instability"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+_target_: litellm.Router
+_convert_: all
+model_list:
+- model_name: kimi-k2.6
+  litellm_params:
+    model: openai/kimi-k2.6
+    base_url: ${oc.env:OPENAI_BASE_URL}
+    temperature: 0.6
+    top_p: 0.95
+    max_tokens: 32768
+    timeout: 600
+    num_retries: 10
+    drop_params: true
+    extra_body:
+      thinking:
+        type: enabled

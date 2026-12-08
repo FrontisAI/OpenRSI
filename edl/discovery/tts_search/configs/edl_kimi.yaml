@@ -1,0 +1,6 @@
+defaults:
+- common
+- litellm: kimi
+- search: edl
+- _self_
+experiment_name: edl_kimi

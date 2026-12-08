@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task": "dpo_preference_alignment",
+  "capabilities": [
+    {
+      "id": "pairwise_dpo_objective",
+      "title": "Pairwise direct preference optimization",
+      "summary": "Optimizes chosen-versus-rejected responses against a fixed reference policy through the DPO objective.",
+      "scientific_role": "Core preference-learning objective",
+      "core_sources": [{"path": "train.py", "symbols": ["main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing preference loss geometry", "Diagnosing instruction-following gains or regressions"]
+    },
+    {
+      "id": "peft_reference_policy",
+      "title": "PEFT policy with frozen reference behavior",
+      "summary": "Uses a trainable adapter while evaluating the reference behavior from the same frozen starting checkpoint.",
+      "scientific_role": "Policy parameterization and reference construction",
+      "core_sources": [{"path": "train.py", "symbols": ["main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing trainable capacity or reference handling", "Improving memory efficiency without changing the starting policy"]
+    },
+    {
+      "id": "preference_data_and_length_control",
+      "title": "Preference-pair preparation and sequence control",
+      "summary": "Loads fixed preference shards, formats pairs and controls response length before DPO training.",
+      "scientific_role": "Training distribution and token-budget allocation",
+      "core_sources": [{"path": "train.py", "symbols": ["find_split", "main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Studying sampling, filtering or length allocation", "Investigating wasted tokens or clipped examples"]
+    },
+    {
+      "id": "deadline_scaled_dpo_schedule",
+      "title": "Deadline-scaled DPO schedule",
+      "summary": "Maps the fixed wall-clock budget into updates, warmup and checkpoint timing for Explore and Formal.",
+      "scientific_role": "Budget-aware optimization schedule",
+      "core_sources": [{"path": "train.py", "symbols": ["main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Adapting an algorithm to the configured Formal horizon", "Checking warmup and termination behavior"]
+    }
+  ]
+}

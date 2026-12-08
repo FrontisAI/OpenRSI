@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task": "ultrafeedback_bt_rm_rewardbench",
+  "capabilities": [
+    {
+      "id": "bradley_terry_reward_objective",
+      "title": "Bradley-Terry pairwise reward learning",
+      "summary": "Fits a scalar reward model so preferred responses outrank rejected responses under a pairwise logistic objective.",
+      "scientific_role": "Core reward-model objective",
+      "core_sources": [{"path": "train.py", "symbols": ["main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing reward-ranking loss geometry", "Diagnosing section-specific ranking errors"]
+    },
+    {
+      "id": "scalar_reward_head",
+      "title": "Scalar reward head",
+      "summary": "Constructs and exports a sequence-classification model with a loadable scalar scoring head.",
+      "scientific_role": "Reward representation and artifact contract",
+      "core_sources": [{"path": "train.py", "symbols": ["main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing trainable reward capacity", "Ensuring learned ranking information reaches the exported artifact"]
+    },
+    {
+      "id": "preference_pair_preparation",
+      "title": "Preference-pair preparation",
+      "summary": "Loads, formats and length-controls chosen/rejected training pairs from the fixed data snapshot.",
+      "scientific_role": "Reward-model training distribution",
+      "core_sources": [{"path": "train.py", "symbols": ["load_pairs"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Studying sampling, truncation or pair weighting", "Investigating data efficiency within the fixed snapshot"]
+    },
+    {
+      "id": "deadline_scaled_reward_training",
+      "title": "Deadline-scaled reward-model training",
+      "summary": "Maps the fixed wall-clock window into optimizer updates, warmup and timely artifact publication.",
+      "scientific_role": "Budget-aware optimization schedule",
+      "core_sources": [{"path": "train.py", "symbols": ["main"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Improving useful updates per unit time", "Checking that a method scales from Explore to Formal"]
+    }
+  ]
+}

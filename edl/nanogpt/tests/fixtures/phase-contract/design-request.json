@@ -1,0 +1,9 @@
+{
+  "intent": {
+    "operation": "draft",
+    "primary_node": 0,
+    "train_steps": 3290,
+    "implementation": "edit",
+    "intent_text": "Schema probe: check draft fields."
+  }
+}

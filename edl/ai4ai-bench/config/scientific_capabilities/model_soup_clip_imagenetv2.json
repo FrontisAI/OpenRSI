@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task": "model_soup_clip_imagenetv2",
+  "capabilities": [
+    {
+      "id": "ingredient_ranking",
+      "title": "Validation-based ingredient ranking",
+      "summary": "Scores the frozen CLIP ingredients on proxy images and ranks them before constructing a soup.",
+      "scientific_role": "Candidate ordering and model selection",
+      "core_sources": [{"path": "soup.py", "symbols": ["rank_ingredients", "scorer"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing how ingredients are prioritized", "Diagnosing overfitting to individual ingredient scores"]
+    },
+    {
+      "id": "affine_weighted_soup",
+      "title": "Affine weighted model soup",
+      "summary": "Combines frozen ingredient state dictionaries with weights constrained to sum to one.",
+      "scientific_role": "Model combination representation",
+      "core_sources": [{"path": "soup.py", "symbols": ["weighted_average"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Designing non-uniform soup weights", "Checking affine-hull and state-dict compatibility"]
+    },
+    {
+      "id": "greedy_soup_construction",
+      "title": "Greedy soup construction",
+      "summary": "Builds a soup by evaluating successive combinations under the proxy objective.",
+      "scientific_role": "Finite combinatorial search procedure",
+      "core_sources": [{"path": "soup.py", "symbols": ["build"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Improving search beyond a fixed uniform merge", "Studying acceptance, replacement or local-search rules"]
+    },
+    {
+      "id": "cached_proxy_scoring",
+      "title": "Cached proxy-image scoring",
+      "summary": "Caches transformed validation tensors so many soup candidates can be compared within a finite construction budget.",
+      "scientific_role": "Search throughput and repeated candidate evaluation",
+      "core_sources": [{"path": "soup.py", "symbols": ["cache_validation", "scorer"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Increasing the number of combinations tested", "Improving search efficiency without altering proxy rows"]
+    }
+  ]
+}

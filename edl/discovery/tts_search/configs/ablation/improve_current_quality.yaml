@@ -1,0 +1,25 @@
+# @package _global_
+
+# Fix the operation to Improve and isolate current self-validation quality as
+# the only parent-selection signal.
+search:
+  runner:
+    solver:
+      crossover_prob: 0.0
+      num_generations_till_crossover: 999
+      experience:
+        operation_router:
+          enabled: false
+        parent_selection:
+          weights:
+            score: 1.0
+            delta: 0.0
+            novelty: 0.0
+            offspring_history: 0.0
+            best_hit: 0.0
+            required_gain: 0.0
+            validity: 0.0
+            lineage_trend: 0.0
+            attempt_saturation: 0.0
+            failure_streak: 0.0
+            expected_cost: 0.0

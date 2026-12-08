@@ -1,0 +1,144 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "commit_decision",
+          "input": {
+            "plans": [
+              {
+                "operation": "draft",
+                "primary_node": 0,
+                "train_steps": 3290,
+                "implementation": "edit",
+                "evidence_refs": [
+                  "eval-baseline"
+                ],
+                "intent_text": "Test cosine decay at the baseline step budget.",
+                "edits": []
+              },
+              {
+                "operation": "draft",
+                "primary_node": 0,
+                "train_steps": 3290,
+                "implementation": "edit",
+                "evidence_refs": [
+                  "eval-baseline"
+                ],
+                "intent_text": "Test lower momentum at the baseline step budget.",
+                "edits": []
+              }
+            ],
+            "portfolio_reason": "Vary one setting per draft."
+          },
+          "id": "fixture-edits"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "commit_decision",
+          "input": {
+            "plans": [
+              {
+                "operation": "draft",
+                "primary_node": 0,
+                "train_steps": 3290,
+                "implementation": "edit",
+                "evidence_refs": [
+                  "eval-baseline"
+                ],
+                "intent_text": "Test cosine decay at the baseline step budget.",
+                "patches": []
+              },
+              {
+                "operation": "draft",
+                "primary_node": 0,
+                "train_steps": 3290,
+                "implementation": "edit",
+                "evidence_refs": [
+                  "eval-baseline"
+                ],
+                "intent_text": "Test lower momentum at the baseline step budget.",
+                "patches": []
+              }
+            ],
+            "portfolio_reason": "Vary one setting per draft."
+          },
+          "id": "fixture-patches"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "inspect",
+          "input": {
+            "kind": "reference",
+            "ref": "policy"
+          },
+          "id": "fixture-policy"
+        },
+        {
+          "type": "tool_use",
+          "name": "inspect",
+          "input": {
+            "kind": "index"
+          },
+          "id": "fixture-index"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "inspect",
+          "input": {
+            "kind": "reference",
+            "ref": "operators"
+          },
+          "id": "fixture-operators"
+        },
+        {
+          "type": "tool_use",
+          "name": "inspect",
+          "input": {
+            "kind": "reference",
+            "ref": "plan_schema"
+          },
+          "id": "fixture-schema"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "commit_decision",
+          "input": {
+            "plans": [
+              {
+                "operation": "draft",
+                "primary_node": 0,
+                "train_steps": 3290,
+                "implementation": "edit",
+                "intent_text": "Schema probe: check draft fields."
+              }
+            ]
+          },
+          "id": "fixture-probe"
+        }
+      ]
+    }
+  ]
+}
