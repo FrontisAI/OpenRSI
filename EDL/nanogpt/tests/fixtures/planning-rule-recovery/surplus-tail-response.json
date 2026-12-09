@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "tool_use",
+      "name": "commit_decision",
+      "input": "{\"plans\": [{\"operation\": \"improve_direction\", \"primary_node\": 0, \"train_steps\": 3200, \"implementation\": \"reuse_recipe\", \"intent_text\": \"Measure the fixed recipe at 3200 steps.\"}, {\"operation\": \"improve_direction\", \"primary_node\": 0, \"train_steps\": 3250, \"implementation\": \"reuse_recipe\", \"intent_text\": \"Measure the fixed recipe at 3250 steps.\"}], \"portfolio_reason\": \"Compare two budgets.\"}]}"
+    }
+  ],
+  "id": "fixture-envelope",
+  "usage": {
+    "output_tokens": 8
+  }
+}

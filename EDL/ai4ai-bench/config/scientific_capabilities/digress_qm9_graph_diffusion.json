@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task": "digress_qm9_graph_diffusion",
+  "capabilities": [
+    {
+      "id": "discrete_graph_denoising_diffusion",
+      "title": "Discrete graph denoising diffusion",
+      "summary": "Trains and samples a discrete diffusion model jointly over molecular node and edge categories.",
+      "scientific_role": "Core generative objective and reverse process",
+      "core_sources": [{"path": "digress/src/diffusion_model_discrete.py", "symbols": ["DiscreteDenoisingDiffusion"]}],
+      "supporting_sources": [{"path": "train.py", "symbols": ["main"]}],
+      "inspect_when": ["Changing the denoising objective or reverse process", "Investigating validation NLL or sampling quality"]
+    },
+    {
+      "id": "graph_transformer_denoiser",
+      "title": "Node-edge graph Transformer",
+      "summary": "Couples node, edge and graph-level representations in the denoising network.",
+      "scientific_role": "Denoiser architecture and message interaction",
+      "core_sources": [{"path": "digress/src/models/transformer_model.py", "symbols": ["GraphTransformer", "NodeEdgeBlock"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing model capacity or graph interactions", "Diagnosing weak node-edge consistency"]
+    },
+    {
+      "id": "discrete_noise_transition",
+      "title": "Discrete noise schedules and transitions",
+      "summary": "Defines timestep schedules and uniform, marginal or absorbing categorical transition kernels.",
+      "scientific_role": "Forward corruption process",
+      "core_sources": [{"path": "digress/src/diffusion/noise_schedule.py", "symbols": ["PredefinedNoiseScheduleDiscrete", "DiscreteUniformTransition", "MarginalUniformTransition"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Changing corruption difficulty over time", "Comparing transition priors or timestep allocation"]
+    },
+    {
+      "id": "molecular_structural_features",
+      "title": "Molecular structural features",
+      "summary": "Derives charge, valency and molecular-weight features from noisy molecular graphs.",
+      "scientific_role": "Chemistry-aware conditioning",
+      "core_sources": [{"path": "digress/src/diffusion/extra_features_molecular.py", "symbols": ["ExtraMolecularFeatures", "ChargeFeature", "ValencyFeature"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Improving chemical consistency", "Studying which structural priors help graph denoising"]
+    },
+    {
+      "id": "qm9_training_configuration",
+      "title": "QM9 no-hydrogen training configuration",
+      "summary": "Specifies the pinned QM9 experiment's model depth, loss weighting and hydrogen-free dataset regime.",
+      "scientific_role": "Task-specific optimization and model configuration",
+      "core_sources": [{"path": "digress/configs/experiment/qm9_no_h.yaml", "symbols": []}],
+      "supporting_sources": [],
+      "inspect_when": ["Reasoning about objective weighting or model scale", "Checking whether a method remains compatible with the fixed QM9 regime"]
+    }
+  ]
+}

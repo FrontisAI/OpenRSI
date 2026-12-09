@@ -1,0 +1,142 @@
+runner:
+  package_root: third_party/aira-evo
+  task_root: third_party/aira-evo/examples/mle_bench
+  strict_resume: false
+  task_list: []
+  task_concurrency: null
+  submit_dir: test
+  submit_job_timeout: 14400
+  submit_wait_timeout: 28800
+  submit_data_dir_root: ${oc.env:MLEBENCH_TEST_ROOT}
+  submit_repeats: 3
+  evaluation_protocol: legacy
+  validation_eval_split: null
+  test_eval_split: null
+  selection_score_source: validation
+  llm:
+    api: litellm
+    use_azure_client: false
+    provider: selfhosted
+  solver:
+    step_limit: 800
+    num_islands: 1
+    max_island_size: 500
+    crossover_prob: 0.5
+    migration_prob: 0.0
+    initial_temp: 1.0
+    final_temp: 1.0
+    num_generations_till_migration: 999
+    num_generations_till_crossover: 2
+    num_generations: 100
+    individuals_per_generation: 5
+    max_debug_depth: 10
+    max_debug_time: 43200
+    data_preview: false
+    use_test_score: false
+    use_complexity: false
+    execution_timeout: 7200
+    export_search_results: true
+    cross_improve:
+      enabled: false
+    experience:
+      enabled: true
+      prompt_score_sanitization:
+        enabled: true
+      parent_selection:
+        enabled: true
+        weights:
+          score: 1.0
+          delta: 0.4
+          novelty: 0.25
+          offspring_history: 0.4
+          best_hit: 0.0
+          required_gain: 0.0
+          validity: 0.0
+          lineage_trend: 0.0
+          attempt_saturation: 0.0
+          failure_streak: 0.0
+          expected_cost: 0.0
+        component_normalization:
+          score: minmax
+          delta: minmax
+          hybrid_minmax_weight: 0.5
+        offspring_history:
+          task_prior_strength: 5.0
+          global_prior_strength: 20.0
+          family_prior_strength: 2.0
+          default_mean_gain: 0.0
+          default_valid_rate: 0.5
+          default_best_hit_rate: 0.1
+          default_cost_seconds: 0.0
+          best_hit_epsilon: 0.0
+          recent_lineage_window: 3
+          attempt_saturation_scale: 4.0
+          failure_streak_scale: 2.0
+          gain_weight: 1.0
+          exploration_weight: 0.0
+      operation_router:
+        enabled: true
+        mode: shadow
+        mix_alpha: 0.25
+        operation_control_enabled: null
+        action_control_enabled: null
+        action_mix_alpha: 1.0
+        minimum_probability: 0.15
+        temperature: 1.0
+        opportunity_top_k: 4
+        attempt_saturation_scale: 4.0
+        recent_window: 16
+        anchor_top_k: 8
+        partners_per_anchor: 4
+        max_crossover_pairs: 32
+        weights:
+          expected_quality: 1.0
+          current_score: 0.0
+          expected_gain: 0.0
+          validity: 0.5
+          attempt_saturation: 0.25
+          family_complementarity: 0.25
+          recent_operator_outcome: 0.25
+          expected_cost: 0.1
+      prompt_memory:
+        enabled: true
+        backend: legacy
+        use_base_memory: false
+        max_related_cards: 3
+        node_card_v1:
+          semantic:
+            max_calls_per_task: 128
+            max_observation_chars: 8000
+            max_task_description_chars: 4000
+            max_total_input_chars: 12000
+            max_completion_tokens: 1024
+            max_enrichments_per_render: 2
+            max_transient_retries: 1
+          view:
+            max_chars: 8000
+            global_max_chars: 4500
+            local_max_chars: 3500
+            max_clusters: 8
+            max_interventions: 6
+            saturation_attempts: 3
+            recent_window: 3
+        sibling_ranking:
+          weights:
+            score: 1.0
+            delta: 0.4
+            novelty: 0.25
+        improve:
+          ancestor_k: 3
+          sibling_k: 3
+        crossover:
+          ancestor_k: 2
+          sibling_k: 2
+        debug:
+          max_related_cards: 8
+  interpreter:
+    use_symlinks: true
+    format_tb_ipython: false
+  logger:
+    use_console: true
+    use_json: true
+    use_wandb: false

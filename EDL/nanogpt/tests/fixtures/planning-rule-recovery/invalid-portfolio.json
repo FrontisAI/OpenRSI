@@ -1,0 +1,43 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "commit_decision",
+          "input": {
+            "plans": [
+              {
+                "operation": "evaluate_existing",
+                "node_id": 49,
+                "n": 8,
+                "implementation": "reuse_recipe",
+                "intent_text": "Repeat certification on the same weights."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "commit_decision",
+          "input": {
+            "plans": [
+              {
+                "operation": "improve_direction",
+                "primary_node": 49,
+                "train_steps": 3210,
+                "intent_text": "Shorten the warmup at fixed training steps."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

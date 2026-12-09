@@ -1,0 +1,5 @@
+.env
+.venv/
+.test-logs/
+output/
+data/*.parquet

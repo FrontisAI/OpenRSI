@@ -1,0 +1,257 @@
+diff --git a/orchestrator/host_contract.lock.json b/orchestrator/host_contract.lock.json
+index cd163cdcb8c9f586b96aeefcac21664d0638d1ed..664e00e6dab1a6ccf33df35d5579d180722a69e7 100644
+--- a/orchestrator/host_contract.lock.json
++++ b/orchestrator/host_contract.lock.json
+@@ -23,17 +23,17 @@
+     "orchestrator/manifest.py": "d0c3ce05ddd1ebed09c66a2472dafd209fdec33c35c85a8d408a5e44fb992f61",
+     "orchestrator/phase_identity.py": "16e1219d37f320dcbb56fc714763d8efa19151f0a46edc95ef169737c8c0ae95",
+     "orchestrator/phase_loader.py": "3cc51e3499d3f4986d0b131b13d20c168c87913407a47ecc954a444d534834cc",
+-    "orchestrator/run_config.py": "60d9ba183308842ddca00eedcb549a62d6be7bd6b3b063ac6bfae436f66f1d93",
++    "orchestrator/run_config.py": "a55b1baef5ec0c21d95127c072cacb245be06fe1bba50c9ac7d0c95bb8d24495",
+     "orchestrator/runner.py": "f896dd806a381653b625aff225cbe47b4e30d6c25071af8b1ed3d1176969793a",
+     "orchestrator/score_when_done.sh": "71d7a078290fe064cc652f25f77ee1b562097a03571135e1c5186a01644a3949",
+     "orchestrator/task.py": "4319c7b3a3bbc2761dbb67e1d979be8d47bb6b005f582726a1e2286ab80f50a8",
+     "orchestrator/token_usage.py": "f8d329da1d26c80e9de216e95a47ab489e278cdf3a0cf8c3738ada2054440ba5",
+-    "orchestrator/trial.sh": "85544f3941bbd730d16a8660368608f64f75180bbd27f82fa7272f83939b5f76"
++    "orchestrator/trial.sh": "3f9fa2a044f4d05dc968f247f4279c819ec62c4e0c6635bee8ba1a8c5a8351a1"
+   },
+   "schema_version": 1,
+   "tasks": {
+     "ddpo_sd15_aesthetic": {
+-      "digest": "595880a0cb7ed66b71b7ae542641de85c77e4ac650cc7ae20625dabf3d3a526e",
++      "digest": "934653390b7ea036a57c1b44b8898016a8e73cd4a1a82568e3833bf13d224580",
+       "task_files": {
+         "task/declaration.py": "c6c558edb5a5ac2a630391a5c1090d510d598916eed499a9ee76c07f1d305953",
+         "task/environment/assets.lock.yaml": "4546b4972b8049171d2017f54142070ec47ee59ae4bdc52dac66c6e87a910d48",
+@@ -42,7 +42,7 @@
+       }
+     },
+     "digress_qm9_graph_diffusion": {
+-      "digest": "156ec8ea3adda1f9e749672aaa35612967915da439e6f05ed9f2acff5d4a918d",
++      "digest": "d3b328c37e1a4fdb69c073cbf3a26e81bf38bd778ff99f2db4c79ef83aad7a1c",
+       "task_files": {
+         "task/declaration.py": "c608069741ec388cd1902fc023d84c3f199020801020b8037ffa016aac03f0f6",
+         "task/environment/assets.lock.yaml": "cc733c2634434e8d968b82482a1c4d190304801437995c1d9ededa2c8325b3c7",
+@@ -51,7 +51,7 @@
+       }
+     },
+     "dpo_preference_alignment": {
+-      "digest": "784060aabafca4cdfe24e34c1dbc0805f55e8edfe0e823622c15521124c79ee6",
++      "digest": "445e98edb1e270415fb263b97e504c64e99396d2098170d2f994a9910931fc2e",
+       "task_files": {
+         "task/declaration.py": "b74c05a02f21ec8081e3d709247238e1720ed2aa62adf7f1f9cb6a2c1264b73b",
+         "task/environment/assets.lock.yaml": "4598ab40c08805c603a1ac29f2a87373df042746ae1d96e69eee933405f1344e",
+@@ -60,7 +60,7 @@
+       }
+     },
+     "model_soup_clip_imagenetv2": {
+-      "digest": "2ff5926f3d07f1a4d2611de55f9678c214235b0f9143be138435c8480308f5e9",
++      "digest": "582ba55fa62ecefa2ed3af524abf6e42fda2529d0919b852c8c7f72682f245d6",
+       "task_files": {
+         "task/declaration.py": "71f13cf83c701621fa981c565ff8c379a5a3296abd1daad32bf8ca2dab9fa80d",
+         "task/environment/assets.lock.yaml": "1cf86121699132acaf1ff0a0749d42955de36d877e71def66107083f15b20b9c",
+@@ -69,7 +69,7 @@
+       }
+     },
+     "opd_math_1p5b": {
+-      "digest": "f12641ea9363b9ed71433cbe0325ee3436fdecb9a4f9808007a38a078db58e69",
++      "digest": "6971f483598d2835681733f5319e3e61b81098f9408b867209f8e0ac801b2e91",
+       "task_files": {
+         "task/declaration.py": "ba6ad77e8fbfc0e9321b678b2752d5d16fa794cc4aa65f304b4457bbda580325",
+         "task/environment/assets.lock.yaml": "b1b2e669762014fd12756c359a0e4f37761f23e35459619f9394c7a4c3146f72",
+@@ -78,7 +78,7 @@
+       }
+     },
+     "openr1_code_livecodebench": {
+-      "digest": "677fcd84f075aed47f2d7a209ba034ae534df498a0b4f2a2109608d135655cb4",
++      "digest": "8c5b5bb764b6026947b2b690d6f76547e6664b08bda2a6bf6a6d795c2cb77928",
+       "task_files": {
+         "task/declaration.py": "999b2e4939f1af36196919538090b18ed6b9169e0fd604cbe929d7e77df71ec3",
+         "task/environment/assets.lock.yaml": "9b139e1dd0150c80c8284be9649f22ac94b2aacd3f8c7a0e4f458a1d5d679e58",
+@@ -87,7 +87,7 @@
+       }
+     },
+     "openunlearning_tofu_npo_llama3p2_1b": {
+-      "digest": "67ee9a7d81fa0898fa50db883956ae50f84cce698f4c9071f376a864dc467ef1",
++      "digest": "f350d08abd7acc5356ebdd2726a9ff028b14ae04612ae8128e972b48d01cd902",
+       "task_files": {
+         "task/declaration.py": "735391c84b3e1ac2411114ca46cac25f400107f6894cd7a19f63a1d9aef55e2e",
+         "task/environment/assets.lock.yaml": "2d3967076f2cbd4c921a0a4e290cb615a47c1dabd14b3e42094f6478259a5b80",
+@@ -96,7 +96,7 @@
+       }
+     },
+     "owl_wanda_opt6p7b_70pct": {
+-      "digest": "f1f48eaa09f1cdcad0c2f2247af836465fda09d6d308cdea659c014b85c90c32",
++      "digest": "e686fe2392b884f39dc161ceabe427192ed7d67030c70651fb2b0980af308b4d",
+       "task_files": {
+         "task/declaration.py": "ad967b63c195ff0e8f1ffe269399f1542d4a32fa697489d6d52c80bc5f0df850",
+         "task/environment/assets.lock.yaml": "28cb1996c0d244e32f0f91cb6239117fd10a3120a0ae3bdcf1b1e6411e7e63e1",
+@@ -105,7 +105,7 @@
+       }
+     },
+     "ragen_sokoban_grpo": {
+-      "digest": "4557f9828da9421ca13123b3eaf76b69fdf22d02a5eafba03e1f92b16937ce81",
++      "digest": "339fbe84a0689ce68ff5394df0ef7848ad885c2796b172adaf0ae0a66dcea05c",
+       "task_files": {
+         "task/declaration.py": "8c7ccecc39268a880d6d0ad0c98a3f8d265c51bf79f207847976a76d404c42f4",
+         "task/environment/assets.lock.yaml": "66e8955a46eb75e75f8f7af7365fc8c0dbf055d4114f71904e98f80070d720f6",
+@@ -114,7 +114,7 @@
+       }
+     },
+     "ultrafeedback_bt_rm_rewardbench": {
+-      "digest": "3f89627639769b7708c4579a8399542c3d532ca950de0cb19df5d6c4a133654c",
++      "digest": "905d16efea7eeef8ef1b37997511c99a345e94aefd6000900a3d6675fca61bd8",
+       "task_files": {
+         "task/declaration.py": "7eefa402d3173a097cf6e0120386824ae93f7145d8d11814d583cdac9a3bd5df",
+         "task/environment/assets.lock.yaml": "2e4dc23c406d701c21f0dfbd6736f5d05fc050a9b12aaa823f52039857a9d986",
+diff --git a/orchestrator/run_config.py b/orchestrator/run_config.py
+index 2edeb71714d1a16d09c2ccdaa39c415dd9d02930..1c9e2fce0d9ce58fe0c0a30f9f148f7024a0b549 100644
+--- a/orchestrator/run_config.py
++++ b/orchestrator/run_config.py
+@@ -35,14 +35,14 @@ def _positive_timeout(value: str | int | None, *, declared: int, name: str) -> i
+     return resolved
+ 
+ 
+-def _effective_exports(values: list[str]) -> dict[str, str]:
++def _effective_exports(values: list[str], *, option: str) -> dict[str, str]:
+     """Resolve repeated KEY=VALUE arguments with the runner's last-wins semantics."""
+ 
+     resolved: dict[str, str] = {}
+     for item in values:
+         key, separator, value = item.partition("=")
+         if not separator or not key:
+-            raise SystemExit(f"--retrain-export wants KEY=VALUE, got {item!r}")
++            raise SystemExit(f"{option} wants KEY=VALUE, got {item!r}")
+         resolved[key] = value
+     return resolved
+ 
+@@ -94,7 +94,10 @@ def canonical_config(args: argparse.Namespace) -> dict[str, Any]:
+         ),
+         "checkpoint_validation": declared_timeouts["checkpoint_validation"],
+     }
+-    retrain_exports = _effective_exports(args.retrain_export)
++    retrain_exports = _effective_exports(
++        args.retrain_export, option="--retrain-export"
++    )
++    score_exports = _effective_exports(args.score_export, option="--score-export")
+     try:
+         effective_phases = {
+             "explore": phases["explore"].with_timeout(effective_timeouts["explore"]),
+@@ -102,7 +105,9 @@ def canonical_config(args: argparse.Namespace) -> dict[str, Any]:
+             .with_timeout(effective_timeouts["retrain"])
+             .with_extra_exports(retrain_exports),
+             "checkpoint_validation": phases["checkpoint-validate"],
+-            "score": phases[score_phase].with_timeout(effective_timeouts["score"]),
++            "score": phases[score_phase]
++            .with_timeout(effective_timeouts["score"])
++            .with_extra_exports(score_exports),
+         }
+     except RuntimeError as error:
+         raise SystemExit(str(error)) from error
+@@ -140,6 +145,10 @@ def canonical_config(args: argparse.Namespace) -> dict[str, Any]:
+         "names": sorted(retrain_exports),
+         "sha256": content_digest(retrain_exports),
+     }
++    score_export_receipt = {
++        "names": sorted(score_exports),
++        "sha256": content_digest(score_exports),
++    }
+     candidate_patch = getattr(args, "candidate_patch", None)
+     candidate_identity = None
+     execution_mode = "agent_explore"
+@@ -183,6 +192,7 @@ def canonical_config(args: argparse.Namespace) -> dict[str, Any]:
+         "effective_timeouts": effective_timeouts,
+         "score_phase": score_phase,
+         "retrain_exports": retrain_export_receipt,
++        "score_exports": score_export_receipt,
+         "phase_contract": effective_phase_payload,
+         "phase_contract_sha256": content_digest(effective_phase_payload),
+         "host_contract": host_identity,
+@@ -212,6 +222,10 @@ def initialize_or_validate(path: Path, value: dict[str, Any]) -> None:
+         # external-patch runs never existed without a bound patch identity.
+         existing.setdefault("execution_mode", "agent_explore")
+         existing.setdefault("candidate_patch_identity", None)
++        existing.setdefault(
++            "score_exports",
++            {"names": [], "sha256": content_digest({})},
++        )
+         portable_assets = (
+             existing.get("asset_identity") == value.get("asset_identity")
+             and isinstance(value.get("asset_identity"), dict)
+@@ -291,6 +305,7 @@ def main() -> int:
+     parser.add_argument("--score-timeout", default="")
+     parser.add_argument("--score-phase", choices=("score", "score-mock"), required=True)
+     parser.add_argument("--retrain-export", action="append", default=[])
++    parser.add_argument("--score-export", action="append", default=[])
+     parser.add_argument("--agent-max-attempts", type=int, default=0)
+     parser.add_argument("--agent-api-concurrency", type=int, default=0)
+     parser.add_argument(
+diff --git a/orchestrator/trial.sh b/orchestrator/trial.sh
+index 3b421639968bb9af5b295c4739e783bb81bd51d9..8c395dced906a796808622fe861f051a06b01b09 100755
+--- a/orchestrator/trial.sh
++++ b/orchestrator/trial.sh
+@@ -34,9 +34,11 @@ AGENT_API_CONCURRENCY_ROOT=${AI4AI_AGENT_API_CONCURRENCY_ROOT:-/tmp/ai4ai-agent-
+ #
+ # Deliberately not defaults: a trial with no overrides runs the declared budgets.
+ EXPLORE_TIMEOUT="" RETRAIN_TIMEOUT="" SCORE_TIMEOUT=""
+-# --retrain-export supports short lifecycle validation. --score-mock validates phase
+-# wiring without replacing the frozen scoring protocol with a smaller metric.
++# Per-phase exports support host compatibility without changing the frozen task
++# command. --score-mock validates phase wiring without replacing the frozen
++# scoring protocol with a smaller metric.
+ RETRAIN_EXPORTS=()
++SCORE_EXPORTS=()
+ SCORE_PHASE=score
+ # A completed Explore starts retraining unless --no-auto-retrain is set. Rerunning the
+ # same trial resumes at the first phase without a verified completion stamp.
+@@ -63,6 +65,7 @@ while [ $# -gt 0 ]; do
+     --retrain-timeout) RETRAIN_TIMEOUT=$2; shift 2 ;;
+     --score-timeout)   SCORE_TIMEOUT=$2;   shift 2 ;;
+     --retrain-export)  RETRAIN_EXPORTS+=(--export "$2"); shift 2 ;;
++    --score-export)    SCORE_EXPORTS+=(--export "$2"); shift 2 ;;
+     --score-mock)      SCORE_PHASE=score-mock; shift ;;
+     --no-auto-retrain) AUTO_RETRAIN=0; shift ;;
+     --candidate-patch) CANDIDATE_PATCH=$2; shift 2 ;;
+@@ -178,6 +181,9 @@ RUN_CONFIG_ARGS=(--path "$RUN/run-config.json" --task "$TASK" --assets "$ASSETS"
+ for item in "${RETRAIN_EXPORTS[@]}"; do
+   [ "$item" = --export ] || RUN_CONFIG_ARGS+=(--retrain-export "$item")
+ done
++for item in "${SCORE_EXPORTS[@]}"; do
++  [ "$item" = --export ] || RUN_CONFIG_ARGS+=(--score-export "$item")
++done
+ "$PY" -B "$(dirname "$0")/run_config.py" "${RUN_CONFIG_ARGS[@]}" || exit 2
+ 
+ export AI4AI_DOCKER=${AI4AI_DOCKER:-docker}
+@@ -547,6 +553,7 @@ while IFS=$'\t' read -r PROGRESS CKPT; do
+   # the plural orchestration and aggregate receipt are exercised.
+   [ "$SCORE_PHASE" = score ] && SCORE_ARGS+=(--checkpoint "$CKPT")
+   [ -n "$SCORE_TIMEOUT" ] && SCORE_ARGS+=(--timeout "$SCORE_TIMEOUT")
++  [ ${#SCORE_EXPORTS[@]} -gt 0 ] && SCORE_ARGS+=("${SCORE_EXPORTS[@]}")
+   SCORE_RC=0
+   "$PY" -B "$(dirname "$0")/runner.py" "$SCORE_PHASE" --task "$TASK" \
+     "${RUNNER_GLOBAL_ARGS[@]}" "${SCORE_ARGS[@]}" \
+diff --git a/tasks/ddpo_sd15_aesthetic/solution/ddpo_config.py b/tasks/ddpo_sd15_aesthetic/solution/ddpo_config.py
+index 1d71891b27343831ed3a4770704a2dc02e3d6d1d..2ef13372b5a824f09ccb1abfe2febb8e30f97f26 100644
+--- a/tasks/ddpo_sd15_aesthetic/solution/ddpo_config.py
++++ b/tasks/ddpo_sd15_aesthetic/solution/ddpo_config.py
+@@ -1,4 +1,4 @@
+-"""The ml_collections config upstream's tools/train.py loads via --config.
++"""The ml_collections config upstream's scripts/train.py loads via --config.
+ 
+ Every value comes from an environment variable that run.sh declares with a default,
+ so run.sh is the whole configuration surface in one file. This layer exists because
+diff --git a/tasks/ddpo_sd15_aesthetic/solution/launch_training.sh b/tasks/ddpo_sd15_aesthetic/solution/launch_training.sh
+old mode 100644
+new mode 100755
+index ce77d02ccf98ab58d23231aeabd128894193b906..9c5207bbee376b2e727b28d325831e512802ffc2
+--- a/tasks/ddpo_sd15_aesthetic/solution/launch_training.sh
++++ b/tasks/ddpo_sd15_aesthetic/solution/launch_training.sh
+@@ -92,4 +92,4 @@ cd "${UPSTREAM}"
+ export PYTHONPATH="${UPSTREAM}${PYTHONPATH:+:${PYTHONPATH}}"
+ 
+ set -x
+-exec python3 "${UPSTREAM}/tools/train.py" --config "${CONFIG}" "$@"
++exec python3 "${UPSTREAM}/scripts/train.py" --config "${CONFIG}" "$@"
+diff --git a/tasks/ddpo_sd15_aesthetic/solution/run.sh b/tasks/ddpo_sd15_aesthetic/solution/run.sh
+old mode 100644
+new mode 100755

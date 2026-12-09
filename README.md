@@ -153,6 +153,7 @@ See [`docs/results.md`](docs/results.md) for the complete controlled-comparison 
 | **OpenMLE-Gym** | [`OpenMLE-Gym/`](OpenMLE-Gym/) | Task construction and evaluation source |
 | **OpenMLE-RL** | [`OpenMLE-ERL/`](OpenMLE-ERL/) | SFT and reinforcement-learning source |
 | **OpenMLE-Evo** | [`OpenMLE-Evo/`](OpenMLE-Evo/) | Search runtime and benchmark adapters |
+| **Evidence-Driven Discovery Loops (EDL)** | [Code and quickstart](EDL/README.md) | Uses past trials to choose the next experiment on MLE-Lite, AI4AI-Bench and nanoGPT. |
 
 See [`docs/release.md`](docs/release.md) for the full artifact map, source boundaries, and external runtime requirements.
 
@@ -222,6 +223,7 @@ Model weights, task artifacts, training corpora, external benchmark environments
 │   ├── SFT/                 # Rollout collection, selection, and SFT
 │   └── RL/                  # Execution-grounded reinforcement learning
 ├── OpenMLE-Evo/             # Long-horizon search and benchmark adapters
+├── EDL/                     # Evidence-Driven Discovery Loops
 ├── LICENSE
 └── NOTICE
 ```
@@ -273,6 +275,8 @@ OpenRSI is intended to be built in the open. We welcome contributions that make 
 ## ⚖️ License
 
 Original OpenRSI and OpenMLE material in this repository is released under [CC BY-NC 4.0](LICENSE) for attribution-required, non-commercial use. Commercial use is not granted by this license.
+
+Original EDL code is available under the [MIT license](EDL/LICENSE). The [EDL license notes](EDL/README.md#license-and-citation) identify components with separate terms.
 
 Third-party components and dependencies retain their own terms; see [NOTICE](NOTICE).
 

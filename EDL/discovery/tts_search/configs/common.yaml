@@ -1,0 +1,38 @@
+sandbox:
+  base_url: ${oc.env:SANDBOX_URL}
+  concurrency: 66
+  priority: 2
+  job_timeout: 7200
+  wait_timeout: 14400
+  poll_interval: 10
+  use_score2reward: true
+  use_clear_run_log_score: false
+data:
+  eval_data: data/eval.parquet
+  leaderboard_dir: ${oc.env:MLEBENCH_LEADERBOARD_DIR}
+  input_key: prompt
+  metadata_key: metadata
+  validation_split_guidance:
+    enabled: false
+    instructions_path: docs/mlebench_validation_split_instructions_22.md
+    output_filename: eval_data_validation_split_guidance.parquet
+    insert_marker: '**FINAL OUTPUT**'
+    heading: 'Validation Split Guidance:'
+    strict: false
+generation:
+  mode: single
+output_dir: output/${.experiment_name}/${now:%y-%m-%d}/${now:%H-%M-%S}
+prepare_only: false
+seed: 42
+max_steps: 800
+time_budget: 43200
+model_plus_sandbox_time_budget: 64800
+candidates_per_step: 1
+n_samples_per_task: 3
+llm_concurrency: 66
+hydra:
+  run:
+    dir: ${output_dir}/.hydra
+  output_subdir: .
+  job:
+    chdir: false

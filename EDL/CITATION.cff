@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code in research, please cite the accompanying technical report."
+type: software
+title: "EDL"
+repository-code: "https://github.com/FrontisAI/OpenRSI"
+url: "https://github.com/FrontisAI/OpenRSI/tree/main/EDL"
+authors:
+  - name: "FrontisAI"
+preferred-citation:
+  type: report
+  title: "Evidence-Driven Discovery Loops for AI-Train-AI: From Trials to Better Decisions"
+  year: 2026
+  authors:
+    - family-names: Fu
+      given-names: Yu
+    - family-names: Wang
+      given-names: Weizhi
+    - family-names: Jiang
+      given-names: Che
+    - family-names: Wang
+      given-names: Yuru
+    - family-names: Yang
+      given-names: Junlin
+    - family-names: Zhou
+      given-names: Bowen
+    - family-names: Zhang
+      given-names: Kaiyan

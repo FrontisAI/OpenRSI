@@ -1,0 +1,69 @@
+defaults:
+  - /solver/client@node_card_extract_v1.llm.client: litellm_4o
+
+node_card_extract_v1:
+  _target_: dojo.config_dataclasses.operators.base.OperatorConfig
+  llm:
+    _target_: dojo.config_dataclasses.llm.generic_llm.GenericLLMConfig
+    client: ???
+    generation_kwargs:
+      temperature: 0.0
+      top_p: 1.0
+      max_tokens: 1024
+  system_message_prompt_template:
+    _target_: dojo.config_dataclasses.llm.jinjaprompt.JinjaPromptConfig
+    template: |-
+      You extract conservative semantic NodeCards from completed machine-learning experiments.
+      The deterministic observation is ground truth. Describe what the code actually implements,
+      not alternatives merely mentioned in a plan. Do not invent results, causal claims, node ids,
+      methods, or evidence. A routine Debug repair is not a new algorithm direction. Use only the
+      supplied current node id and parent node ids as evidence. Return one JSON object and no Markdown.
+      Copy the observation's `node_id` verbatim into the card; never omit it. The observation's
+      `operator` is authoritative even when execution failed; never relabel a failed Improve as Debug.
+    input_variables: []
+  init_user_message_prompt_template:
+    _target_: dojo.config_dataclasses.llm.jinjaprompt.JinjaPromptConfig
+    template: |-
+      # Task
+      {{task_description}}
+
+      # Deterministic observation
+      {{observation}}
+
+      Return exactly this JSON shape with all nine card keys present exactly once:
+      {"cards":[{"node_id":"<copy observation.node_id verbatim>","method_summary":"...","strategy_tags":[],"change_type":"unknown","changed_components":[],"change_summary":"...","lesson_disposition":"none","outcome_lesson":"...","evidence_node_ids":["<current node_id>"]}]}
+
+      - `method_summary`: concrete model, representation, validation, ensemble, and execution flow actually used;
+        target at most 450 characters and never exceed the hard maximum of 600 characters.
+      - `strategy_tags`: copy zero or more exact strings only from
+        `constraints.allowed_strategy_tags`; return at most eight, use `[]` when none apply,
+        and do not create synonyms or alternate punctuation.
+      - `change_type`: use exactly one of `initial`, `same_recipe_refinement`,
+        `material_recipe_switch`, `crossover_combine`, `routine_debug_fix`, or `unknown`.
+        Copy one exact value from `constraints.allowed_change_types`. Always follow the observation's
+        `operator`, not its success/failure status or what operation you think should happen next.
+        A failed Improve still permits only the Improve values below.
+        Draft permits `initial|unknown`; Improve permits
+        `same_recipe_refinement|material_recipe_switch|unknown`; Crossover permits
+        `crossover_combine|unknown`; Debug permits `routine_debug_fix|unknown`, plus
+        `material_recipe_switch` only when the known-vs-generic model state changes,
+        the current code removes or replaces a parent core model, or the pipeline changes.
+        Validation, strategy, or hyperparameter changes, and adding a fallback while retaining
+        every parent core model, remain `routine_debug_fix`.
+      - `changed_components` and `change_summary`: what changed relative to the supplied parent evidence;
+        target `change_summary` at most 300 characters and never exceed its hard maximum of 400 characters.
+        Prefer grounded categories such as `labels`, `dataloading`, `errorhandling`, `model`,
+        `ensemble`, `featureengineering`, `target`, `validation`, or `hyperparameters`; use `[]`
+        rather than inventing a component.
+      - `lesson_disposition`: use exactly one of `keep`, `avoid`, `fix`, `test`, `combine`, or `none`.
+        Copy one exact value from `constraints.allowed_lesson_dispositions`; never use
+        `keep|combine` for a failed or regressing node.
+      - `outcome_lesson`: conservative reusable lesson supported by status and delta;
+        target at most 300 characters and never exceed its hard maximum of 400 characters. These limits count
+        characters, not tokens. Do not assign a gain to one component when multiple components changed together.
+      - `evidence_node_ids`: must include the current `node_id`; any additional ids must be supplied parents.
+
+      Do not include raw execution output, private/test/official scores, markdown, or commentary outside JSON.
+    input_variables:
+      - task_description
+      - observation

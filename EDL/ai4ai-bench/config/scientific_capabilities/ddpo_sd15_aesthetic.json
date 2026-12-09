@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task": "ddpo_sd15_aesthetic",
+  "capabilities": [
+    {
+      "id": "ddpo_policy_gradient",
+      "title": "DDPO policy-gradient update",
+      "summary": "Optimizes diffusion denoising trajectories with clipped policy-ratio updates and reward-weighted advantages.",
+      "scientific_role": "Core learning objective and update rule",
+      "core_sources": [{"path": "ddpo-pytorch/scripts/train.py", "symbols": ["main"]}],
+      "supporting_sources": [{"path": "train.py", "symbols": ["train"]}],
+      "inspect_when": ["Changing the policy objective or update dynamics", "Diagnosing unstable or low-reward policy learning"]
+    },
+    {
+      "id": "diffusion_trajectory_logprob",
+      "title": "Diffusion trajectory log probabilities",
+      "summary": "Samples denoising trajectories while retaining per-step log probabilities needed for policy-gradient ratios.",
+      "scientific_role": "Trajectory sampling and likelihood accounting",
+      "core_sources": [
+        {"path": "ddpo-pytorch/ddpo_pytorch/diffusers_patch/pipeline_with_logprob.py", "symbols": ["pipeline_with_logprob"]},
+        {"path": "ddpo-pytorch/ddpo_pytorch/diffusers_patch/ddim_with_logprob.py", "symbols": ["ddim_step_with_logprob"]}
+      ],
+      "supporting_sources": [],
+      "inspect_when": ["Changing the sampler or denoising trajectory", "Improving trajectory efficiency without changing the evaluator"]
+    },
+    {
+      "id": "per_prompt_advantage_normalization",
+      "title": "Per-prompt reward statistics",
+      "summary": "Tracks prompt-conditioned reward statistics for advantage normalization rather than using only a global reward scale.",
+      "scientific_role": "Variance reduction and credit assignment",
+      "core_sources": [{"path": "ddpo-pytorch/ddpo_pytorch/stat_tracking.py", "symbols": ["PerPromptStatTracker"]}],
+      "supporting_sources": [{"path": "ddpo-pytorch/scripts/train.py", "symbols": ["main"]}],
+      "inspect_when": ["Rewards vary strongly across prompts", "Studying advantage estimation or normalization"]
+    },
+    {
+      "id": "aesthetic_reward_signal",
+      "title": "Aesthetic reward signal",
+      "summary": "Scores generated images with the task's aesthetic model and exposes alternative reward constructions.",
+      "scientific_role": "Training reward construction",
+      "core_sources": [{"path": "ddpo-pytorch/ddpo_pytorch/rewards.py", "symbols": ["aesthetic_score"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Studying reward shaping or reward robustness", "Separating reward-model behavior from policy optimization"]
+    },
+    {
+      "id": "prompt_sampling_distribution",
+      "title": "Prompt sampling distribution",
+      "summary": "Defines the prompt generators that determine the policy's training-state distribution.",
+      "scientific_role": "Training data and trajectory sampling",
+      "core_sources": [{"path": "ddpo-pytorch/ddpo_pytorch/prompts.py", "symbols": ["from_file", "simple_animals"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Studying data coverage or prompt-conditioned learning", "Investigating reward variance caused by prompt sampling"]
+    }
+  ]
+}

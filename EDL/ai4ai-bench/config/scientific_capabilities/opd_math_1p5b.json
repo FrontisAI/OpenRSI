@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task": "opd_math_1p5b",
+  "capabilities": [
+    {
+      "id": "on_policy_distillation_loop",
+      "title": "On-policy teacher distillation",
+      "summary": "Samples responses from the current student and distills teacher token distributions on those on-policy trajectories.",
+      "scientific_role": "Core student-teacher learning loop",
+      "core_sources": [{"path": "run.sh", "symbols": []}],
+      "supporting_sources": [{"path": "verl/verl/trainer/ppo/ray_trainer.py", "symbols": ["RayPPOTrainer", "RayPPOTrainer.fit"]}],
+      "inspect_when": ["Changing how student rollouts and teacher supervision interact", "Diagnosing mismatch between rollout and training distributions"]
+    },
+    {
+      "id": "topk_forward_kl_distillation",
+      "title": "Top-k forward-KL distillation",
+      "summary": "Matches the student's probabilities to teacher top-k token probabilities while tracking retained probability mass.",
+      "scientific_role": "Token-level distillation objective",
+      "core_sources": [
+        {"path": "verl/verl/trainer/distillation/losses.py", "symbols": ["compute_forward_kl_topk", "compute_topk_loss"]},
+        {"path": "verl/verl/trainer/distillation/fsdp/losses.py", "symbols": ["compute_forward_kl_topk", "kl_divergence"]}
+      ],
+      "supporting_sources": [],
+      "inspect_when": ["Changing teacher token support or KL geometry", "Investigating top-k mass truncation"]
+    },
+    {
+      "id": "sampled_kl_estimators",
+      "title": "Sampled KL distillation estimators",
+      "summary": "Provides sampled-token forward and reverse KL estimators for on-policy distillation.",
+      "scientific_role": "Alternative low-cost distillation losses",
+      "core_sources": [{"path": "verl/verl/trainer/distillation/losses.py", "symbols": ["distillation_loss", "compute_distillation_loss_reverse_kl_estimator"]}],
+      "supporting_sources": [],
+      "inspect_when": ["Comparing estimator bias and variance", "Teacher top-k inference is expensive or incomplete"]
+    },
+    {
+      "id": "policy_gradient_distillation",
+      "title": "Policy-gradient distillation",
+      "summary": "Converts token-level teacher-student discrepancy into a policy-gradient signal with configurable policy loss behavior.",
+      "scientific_role": "Credit assignment from distillation signal",
+      "core_sources": [
+        {"path": "verl/verl/trainer/distillation/losses.py", "symbols": ["distillation_ppo_loss"]},
+        {"path": "verl/verl/trainer/ppo/core_algos.py", "symbols": ["get_policy_loss_fn", "compute_policy_loss"]}
+      ],
+      "supporting_sources": [],
+      "inspect_when": ["Changing token-level credit assignment", "Studying clipping, weighting or policy-loss stability"]
+    },
+    {
+      "id": "rollout_sampling_and_token_budget",
+      "title": "Rollout sampling and token allocation",
+      "summary": "Controls response sampling count, temperature and prompt/response token allocation under a fixed wall-clock budget.",
+      "scientific_role": "On-policy data generation and compute allocation",
+      "core_sources": [{"path": "run.sh", "symbols": []}],
+      "supporting_sources": [],
+      "inspect_when": ["Improving sample efficiency", "Balancing rollout diversity against update throughput"]
+    }
+  ]
+}
