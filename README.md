@@ -6,6 +6,7 @@
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg)](LICENSE)
 [![arXiv](https://img.shields.io/badge/arXiv-2607.28568-b31b1b.svg)](https://arxiv.org/abs/2607.28568)
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-00C1D4.svg)](https://openreview.net/forum?id=nSuEq47kb9)
 [![Hugging Face Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Paper-2607.28568-yellow)](https://huggingface.co/papers/2607.28568)
 [![Project Page](https://img.shields.io/badge/%F0%9F%8C%90%20Project-Page-blue)](https://frontisai.github.io/OpenRSI/)
 
@@ -22,7 +23,10 @@
 
 ## 📰 News
 
-- **[2026-08-25]** 🎉 **EEMA (Experience-Evolving Meta Agents)**, a foundational technology behind **OpenMLE-Evo**, has been accepted to the **EMNLP 2026 Main Track**. Congratulations to our collaborators! The related task-specific skills have been updated in [OpenMLE-Evo/skills](OpenMLE-Evo/skills/).
+- **[2026-12-18]** 🎉 **OpenMLE**, the technical paper behind **Frontis-MA1**, and **EDL**, the technique behind the **OpenMLE-Evo** upgrade, have been accepted to **ICLR 2027**. [OpenMLE](https://openreview.net/forum?id=nSuEq47kb9) · [EDL](https://openreview.net/forum?id=yItsSosC14)
+- **[2026-12-14]** 🧪 We released [RSI-Rewardbench](https://frontisai.github.io/RSI-Rewardbench/), a 576-pair benchmark evaluating whether models can judge AI research before execution, built from real agent runs on 31 public AI-for-AI benchmarks ([code](https://github.com/FrontisAI/RSI-Rewardbench)).
+- **[2026-12-09]** 🧩 **Evidence-Driven Discovery Loops (EDL)** are now part of OpenRSI: code and quickstart in [EDL/README.md](EDL/README.md), covering MLE-Lite, AI4AI-Bench, and nanoGPT.
+- **[2026-08-25]** 🎉 **EEMA (Experience-Evolving Meta Agents)**, a foundational technology behind **OpenMLE-Evo**, has been accepted to the **EMNLP 2026 Main Track** ([paper](https://aclanthology.org/2026.emnlp-main.873/)). Congratulations to our collaborators! The related task-specific skills have been updated in [OpenMLE-Evo/skills](OpenMLE-Evo/skills/).
 - **[2026-08-09]** 🧰 We open-sourced [OpenMLE Sandbox](OpenMLE-Gym/openmle-sandbox/README.md), the self-hosted distributed code-execution and automatic-evaluation backend for **OpenMLE-Evo** and **OpenMLE-RL**, with CPU/GPU job scheduling and optional multi-controller routing.
 - **[2026-07-31]** 🎉 First OpenRSI release: **Frontis-MA1** ([35B](https://huggingface.co/FrontisAI/Frontis-MA1-35B) / [30B](https://huggingface.co/FrontisAI/Frontis-MA1-30B), with [GGUF](https://huggingface.co/collections/FrontisAI/frontis-ma1) derivatives), the **OpenMLE** stack (Gym / RL / Evo), and the [OpenMLE Tasks](https://huggingface.co/datasets/FrontisAI/OpenMLE-Tasks) and [OpenMLE SFT Traces](https://huggingface.co/datasets/FrontisAI/OpenMLE-SFT-Traces) datasets.
 - **[2026-06-25]** 📚 We released our RSI survey: [*Self-Improving Agents in the Era of Experience: A Survey of Self- to Meta-Evolution*](https://openreview.net/pdf?id=IUltZSgLMm) ([paper list](https://github.com/FrontisAI/Awesome-Self-Improving-Agents)) — the conceptual roadmap from self-evolution to meta-evolution behind OpenRSI.
@@ -73,7 +77,9 @@ The first release introduces:
 
 **[Frontis-MA1: Training an AI4AI Model towards Recursive Self-Improvement in Machine Learning Engineering](https://arxiv.org/abs/2607.28568)**
 
-[📄 arXiv](https://arxiv.org/abs/2607.28568) · [🤗 Hugging Face Papers](https://huggingface.co/papers/2607.28568)
+**ICLR 2027 paper:** [OpenMLE: Training LLMs for Evolutionary Search in Machine Learning Engineering](https://openreview.net/forum?id=nSuEq47kb9)
+
+[📄 arXiv](https://arxiv.org/abs/2607.28568) · [🤗 Hugging Face Papers](https://huggingface.co/papers/2607.28568) · [OpenReview](https://openreview.net/forum?id=nSuEq47kb9)
 
 <details>
 <summary><strong>Abstract</strong></summary>
