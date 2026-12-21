@@ -90,6 +90,45 @@
     }
   });
 
+  const viewer = one('#figure-viewer');
+  const viewport = one('#figure-scroll');
+  const zoom = one('#figure-zoom');
+  function setZoom(enlarged, x = .5, y = .5) {
+    viewport.classList.toggle('zoomed', enlarged);
+    zoom.textContent = enlarged ? 'Fit to view' : 'Zoom in';
+    if (enlarged) {
+      viewport.scrollLeft = x * viewport.scrollWidth - viewport.clientWidth / 2;
+      viewport.scrollTop = y * viewport.scrollHeight - viewport.clientHeight / 2;
+      viewport.focus({preventScroll:true});
+    }
+  }
+  for (const figure of all('.project-figure')) {
+    figure.addEventListener('click', () => {
+      const image = figure.querySelector('img');
+      if (!viewer.showModal) {
+        location.href = image.src;
+        return;
+      }
+      one('#figure-title').textContent = figure.closest('.project').querySelector('h4').textContent.trim();
+      const original = new Image();
+      original.alt = image.alt;
+      original.src = image.src;
+      viewport.replaceChildren(original);
+      setZoom(false);
+      viewer.showModal();
+    });
+  }
+  zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('zoomed')));
+  viewport.addEventListener('click', event => {
+    if (event.target.tagName !== 'IMG') return;
+    const rect = event.target.getBoundingClientRect();
+    setZoom(!viewport.classList.contains('zoomed'), (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+  });
+  one('#figure-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+
   // Four vector studies for the equation. Only narrow highlights move.
   function illustrate(term, draw) {
     let shapes = '';

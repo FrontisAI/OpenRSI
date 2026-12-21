@@ -26,6 +26,8 @@
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.11.8-.25.8-.56v-2.2c-3.26.71-3.95-1.39-3.95-1.39-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.2 1.8 1.2 1.05 1.79 2.75 1.27 3.42.97.11-.76.41-1.27.75-1.56-2.6-.3-5.33-1.3-5.33-5.79 0-1.28.45-2.33 1.2-3.15-.12-.3-.52-1.49.11-3.1 0 0 .98-.32 3.22 1.2a11.22 11.22 0 0 1 5.86 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.1a4.53 4.53 0 0 1 1.2 3.15c0 4.5-2.74 5.48-5.35 5.77.42.36.8 1.08.8 2.18v3.26c0 .31.2.68.8.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12M16 6v12"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l11-7z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
@@ -181,6 +183,10 @@
         <article class="project" id="openmle">
           <p class="kind">Model training <span>ICLR 2027</span></p>
           <h4><a href="frontis-ma1.html" aria-label="OpenMLE &amp; Frontis-MA1 project page">OpenMLE &amp; Frontis-MA1&nbsp;<svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <button class="project-figure" type="button" aria-haspopup="dialog" aria-label="Enlarge Frontis-MA1 results">
+            <img src="assets/images/frontis-ma1-fig1.png" width="2790" height="1122" loading="lazy" decoding="async" alt="MLE-Bench Lite medal rates by model and search harness, alongside each model’s best score by parameter count.">
+            <span>Medal rates by model and harness<svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
           <p>Frontis-MA1 learns to revise code from execution feedback. We compared the 35B model with its base model on 22 tasks using the same OpenMLE-Evo setup.</p>
           <div class="finding"><strong>39.39% <span>→</span> 60.61%</strong>MLE-Bench Lite medal rate</div>
           <div class="links">
@@ -193,6 +199,10 @@
         <article class="project" id="naturebench">
           <p class="kind">Transfer to science</p>
           <h4><a href="https://frontisai.github.io/NatureBench/" target="_blank" rel="noopener" aria-label="NatureBench project page">NatureBench&nbsp;<svg aria-hidden="true"><use href="#out"/></svg></a></h4>
+          <button class="project-figure" type="button" aria-haspopup="dialog" aria-label="Enlarge the NatureBench overview and leaderboard">
+            <img src="assets/images/naturebench-fig1.png" width="2736" height="1602" loading="lazy" decoding="async" alt="Examples from six scientific domains and the Surpass-SOTA leaderboard for all 90 NatureBench tasks.">
+            <span>Full benchmark · 90 tasks across six domains<svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
           <p>On ten held-out scientific tasks, we tested how often the base model and Frontis-MA1 matched published results. Both used the same search adapter.</p>
           <div class="finding"><strong>50% <span>→</span> 70%</strong>NatureBench Lite match rate</div>
           <div class="links">
@@ -232,6 +242,10 @@
         <article class="project" id="edl">
           <p class="kind">Experiment selection <span>ICLR 2027</span></p>
           <h4><a href="https://github.com/FrontisAI/OpenRSI/tree/main/EDL" target="_blank" rel="noopener" aria-label="Evidence-Driven Discovery Loops (EDL) on GitHub">Evidence-Driven Discovery Loops&nbsp;<svg aria-hidden="true"><use href="#out"/></svg></a></h4>
+          <button class="project-figure" type="button" aria-haspopup="dialog" aria-label="Enlarge the EDL overview and results">
+            <img src="assets/images/edl-fig1.png" width="2778" height="1044" loading="lazy" decoding="async" alt="EDL uses trial history to select experiments. Results cover nanoGPT, MLE-Lite, AI4AI-Bench and NatureBench Lite.">
+            <span>The discovery loop and four benchmarks<svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
           <p>EDL recovers useful ideas from failed experiments. We compared EDL running DeepSeek-V4.1-Flash with one Claude Code session per AI4AI-Bench task.</p>
           <div class="finding"><strong>7 <span>of</span> 8</strong>AI4AI-Bench tasks where EDL scored higher</div>
           <div class="links">
@@ -243,6 +257,10 @@
         <article class="project" id="rewardbench">
           <p class="kind">Research judgment</p>
           <h4><a href="https://frontisai.github.io/RSI-Rewardbench/" target="_blank" rel="noopener" aria-label="RSI-Rewardbench project page">RSI-Rewardbench&nbsp;<svg aria-hidden="true"><use href="#out"/></svg></a></h4>
+          <button class="project-figure" type="button" aria-haspopup="dialog" aria-label="Enlarge the RSI-Rewardbench leaderboard">
+            <img src="assets/images/rsi-rewardbench-leaderboard.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Of 16 models tested on 576 experiment pairs, GPT 6.3 Astra xhigh led with 66.3% accuracy. All models missed 67 pairs.">
+            <span>Leaderboard · 16 models on 576 pairs<svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
           <p>RSI-Rewardbench tests judgment on 576 experiment pairs. A separate 12-hour MLE-Bench Lite study compared running a single proposal with choosing one of four to run.</p>
           <div class="finding"><strong>51% <span>→</span> 83%</strong>Valid trials in the search study</div>
           <div class="links">
@@ -263,6 +281,15 @@
       </div>
     </section>
   </main>
+
+  <dialog id="figure-viewer" aria-labelledby="figure-title">
+    <div class="viewer-bar">
+      <h2 id="figure-title"></h2>
+      <button type="button" id="figure-zoom" aria-controls="figure-scroll">Zoom in</button>
+      <button type="button" class="round" id="figure-close" aria-label="Close figure" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="figure-scroll" tabindex="0" role="region" aria-label="Research figure"></div>
+  </dialog>
 
   <footer>
     <div class="container credits">
