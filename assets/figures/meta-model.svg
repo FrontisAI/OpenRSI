@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="23 0 114 110" fill="none" role="img">
+  <title>Meta-Model</title>
+  <defs>
+    <g id="arc" stroke-width="2.2" stroke-opacity=".94">
+      <path d="M40 0Q0 46 -40 0 M40 0Q0 -46 -40 0"/>
+    </g>
+    <g id="arcs">
+      <use xlink:href="#arc" transform="rotate(0)"/>
+      <use xlink:href="#arc" transform="rotate(15)"/>
+      <use xlink:href="#arc" transform="rotate(30)"/>
+      <use xlink:href="#arc" transform="rotate(45)"/>
+      <circle cx="40" r="2.2" fill="currentColor"/>
+      <circle cx="-40" r="2.2" fill="currentColor"/>
+    </g>
+    <g id="model" transform="translate(80 55)" stroke="currentColor">
+      <use xlink:href="#arcs"/>
+      <use xlink:href="#arcs" transform="rotate(60)"/>
+      <use xlink:href="#arcs" transform="rotate(120)"/>
+      <circle r="40" stroke-width="2.5"/>
+      <circle r="9" fill="currentColor" stroke="none" opacity=".15"/>
+      <circle r="4" fill="currentColor"/>
+    </g>
+  </defs>
+  <use xlink:href="#model" color="#00a9b9"/>
+</svg>

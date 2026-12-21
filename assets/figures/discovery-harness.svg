@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="12 0 136 110" fill="none" role="img">
+  <title>Discovery Harness</title>
+  <defs>
+    <g id="fork">
+      <path d="M24 55C73 55 66 13 127 13 M24 55C73 55 66 21 129 21 M24 55C73 55 66 30 131 30
+        M24 55C73 55 66 38 133 38 M24 55C73 55 66 47 135 47" stroke="currentColor" stroke-width="2.6" opacity=".62"/>
+      <g fill="currentColor">
+        <circle cx="127" cy="13" r="2.1"/><circle cx="129" cy="21" r="2.1"/>
+        <circle cx="131" cy="30" r="2.1"/><circle cx="133" cy="38" r="2.1"/>
+        <circle cx="135" cy="47" r="2.1"/>
+      </g>
+    </g>
+    <g id="discovery">
+      <use xlink:href="#fork"/>
+      <use xlink:href="#fork" transform="translate(0 110) scale(1 -1)"/>
+      <path d="M24 55C73 55 66 30 131 30" stroke="currentColor" stroke-width="3.7"/>
+      <path d="M24 55H137" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="currentColor">
+        <circle cx="137" cy="55" r="2.2"/><circle cx="24" cy="55" r="4.5"/>
+        <circle cx="24" cy="55" r="10" opacity=".18"/><circle cx="131" cy="30" r="9" opacity=".22"/>
+        <circle cx="131" cy="30" r="4.3"/><circle cx="67" cy="46" r="2.8"/><circle cx="79" cy="77" r="2.8"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#discovery" color="#f17539"/>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480" fill="none" role="img">
+  <title>Meta-Agent = (Meta-Model + Agent Harness) × Discovery Harness</title>
+  <style>
+    text { font-family: "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+    .term { font-size: 37px; font-weight: 700; letter-spacing: -1.65px; }
+    .op { font-size: 43px; fill: #9cb1b8; }
+    .role { font-size: 20px; fill: #b2c5ce; }
+  </style>
+  <defs>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".88" fill="#afdbe4" opacity=".16"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#fff" stop-opacity=".085"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="fold">
+      <path stroke-width=".95" d="M-44 19 Q-17 -34 -4 -48 L18 -6
+        M-44 18 Q-17 -33 -2 -47.5 L20 -5 M-44 17 Q-17 -33 0 -47 L22 -4
+        M-44 16 Q-17 -32 2 -46.5 L24 -3 M-44 15 Q-17 -32 4 -46 L26 -2
+        M-44 14 Q-17 -31 6 -45.5 L29 -1 M-44 13 Q-17 -31 9 -45 L32 0"/>
+      <circle cx="-4" cy="-48" r="3.1" fill="currentColor" stroke="none"/>
+      <circle cx="-4" cy="-48" r="7.5" fill="currentColor" stroke="none" opacity=".17"/>
+    </g>
+    <g id="agent" transform="translate(80 61)" stroke="currentColor">
+      <use xlink:href="#fold" color="#ff9464"/>
+      <use xlink:href="#fold" color="#46e4ef" transform="rotate(120)"/>
+      <use xlink:href="#fold" color="#ebf7ff" transform="rotate(240)"/>
+    </g>
+    <g id="arc" stroke-width="1" stroke-opacity=".82">
+      <path d="M40 0Q0 46 -40 0 M40 0Q0 -46 -40 0"/>
+    </g>
+    <g id="arcs">
+      <use xlink:href="#arc" transform="rotate(0)"/>
+      <use xlink:href="#arc" transform="rotate(15)"/>
+      <use xlink:href="#arc" transform="rotate(30)"/>
+      <use xlink:href="#arc" transform="rotate(45)"/>
+      <circle cx="40" r="2.2" fill="currentColor"/>
+      <circle cx="-40" r="2.2" fill="currentColor"/>
+    </g>
+    <g id="model" transform="translate(80 55)" stroke="currentColor">
+      <use xlink:href="#arcs"/>
+      <use xlink:href="#arcs" transform="rotate(60)"/>
+      <use xlink:href="#arcs" transform="rotate(120)"/>
+      <circle r="40" stroke-width="1.3"/>
+      <circle r="9" fill="currentColor" stroke="none" opacity=".15"/>
+      <circle r="4" fill="currentColor"/>
+    </g>
+    <g id="layer" stroke="currentColor">
+      <path d="M-52 0L0 -23 52 0 0 23Z" stroke-width="1.6"/>
+      <path stroke-width=".8" opacity=".38" d="M-45.5 -2.875l52 23 M-39 -5.75l52 23 M-32.5 -8.625l52 23 M-26 -11.5l52 23 M-19.5 -14.375l52 23 M-13 -17.25l52 23 M-6.5 -20.125l52 23
+        M-45.5 2.875l52 -23 M-39 5.75l52 -23 M-32.5 8.625l52 -23 M-26 11.5l52 -23 M-19.5 14.375l52 -23 M-13 17.25l52 -23 M-6.5 20.125l52 -23"/>
+      <circle cx="-52" r="2" fill="currentColor"/>
+      <circle cx="52" r="2" fill="currentColor"/>
+    </g>
+    <g id="harness" transform="translate(80 55)">
+      <use xlink:href="#layer" y="-19"/>
+      <use xlink:href="#layer"/>
+      <use xlink:href="#layer" y="19"/>
+    </g>
+    <g id="fork">
+      <path d="M24 55C73 55 66 13 127 13 M24 55C73 55 66 21 129 21 M24 55C73 55 66 30 131 30
+        M24 55C73 55 66 38 133 38 M24 55C73 55 66 47 135 47" stroke="currentColor" stroke-width="1.55" opacity=".62"/>
+      <g fill="currentColor">
+        <circle cx="127" cy="13" r="2.1"/><circle cx="129" cy="21" r="2.1"/>
+        <circle cx="131" cy="30" r="2.1"/><circle cx="133" cy="38" r="2.1"/>
+        <circle cx="135" cy="47" r="2.1"/>
+      </g>
+    </g>
+    <g id="discovery">
+      <use xlink:href="#fork"/>
+      <use xlink:href="#fork" transform="translate(0 110) scale(1 -1)"/>
+      <path d="M24 55C73 55 66 30 131 30" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M24 55H137" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="currentColor">
+        <circle cx="137" cy="55" r="2.2"/><circle cx="24" cy="55" r="4.5"/>
+        <circle cx="24" cy="55" r="10" opacity=".18"/><circle cx="131" cy="30" r="9" opacity=".22"/>
+        <circle cx="131" cy="30" r="4.3"/><circle cx="67" cy="46" r="2.8"/><circle cx="79" cy="77" r="2.8"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="640" height="480" rx="15" fill="#0d191d"/>
+  <rect width="640" height="480" rx="15" fill="url(#dots)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(169 74) scale(1)" color="#fff">
+      <ellipse rx="116" ry="82" fill="url(#glow)"/>
+      <use xlink:href="#agent" x="-80" y="-55"/>
+    </g>
+    <g transform="translate(142 213) scale(1)" color="#36e1e8">
+      <ellipse rx="116" ry="82" fill="url(#glow)"/>
+      <use xlink:href="#model" x="-80" y="-55"/>
+    </g>
+    <g transform="translate(457 213) scale(1)" color="#c5d7ec">
+      <ellipse rx="116" ry="82" fill="url(#glow)"/>
+      <use xlink:href="#harness" x="-80" y="-55"/>
+    </g>
+    <g transform="translate(525 401) scale(1)" color="#ff8a55">
+      <ellipse rx="116" ry="82" fill="url(#glow)"/>
+      <use xlink:href="#discovery" x="-80" y="-55"/>
+    </g>
+  </g>
+  <g class="term">
+    <text x="343" y="90" fill="#fff">Meta-Agent</text>
+    <text x="142" y="317" fill="#36e1e8">Meta-Model</text>
+    <text x="457" y="317" fill="#c5d7ec">Agent Harness</text>
+    <text x="279" y="414" fill="#ff8a55">Discovery Harness</text>
+  </g>
+  <g class="op">
+    <text x="480" y="91">=</text>
+    <text x="22" y="317">(</text>
+    <text x="286" y="317">+</text>
+    <text x="603" y="317">)</text>
+    <text x="78" y="417">×</text>
+  </g>
+</svg>

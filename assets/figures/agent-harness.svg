@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="18 0 124 110" fill="none" role="img">
+  <title>Agent Harness</title>
+  <defs>
+    <g id="layer" stroke="currentColor">
+      <path d="M-52 0L0 -23 52 0 0 23Z" stroke-width="3.2"/>
+      <path stroke-width="1.2" opacity=".38" d="M-45.5 -2.875l52 23 M-39 -5.75l52 23 M-32.5 -8.625l52 23 M-26 -11.5l52 23 M-19.5 -14.375l52 23 M-13 -17.25l52 23 M-6.5 -20.125l52 23
+        M-45.5 2.875l52 -23 M-39 5.75l52 -23 M-32.5 8.625l52 -23 M-26 11.5l52 -23 M-19.5 14.375l52 -23 M-13 17.25l52 -23 M-6.5 20.125l52 -23"/>
+      <circle cx="-52" r="2" fill="currentColor"/>
+      <circle cx="52" r="2" fill="currentColor"/>
+    </g>
+    <g id="harness" transform="translate(80 55)">
+      <use xlink:href="#layer" y="-19"/>
+      <use xlink:href="#layer"/>
+      <use xlink:href="#layer" y="19"/>
+    </g>
+  </defs>
+  <use xlink:href="#harness" color="#7295b9"/>
+</svg>

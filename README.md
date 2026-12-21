@@ -1,275 +1,231 @@
+<p align="center">
+  <a id="openrsi" href="https://frontisai.github.io/OpenRSI/">
+    <picture>
+      <source media="(max-width: 620px)" srcset="assets/figures/openrsi-header-compact.svg">
+      <img src="assets/figures/openrsi-header.svg" width="100%" alt="OpenRSI by Frontis AI — Training AI to improve AI. Scaling AI Research with Meta-Evolution.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 620px)" srcset="assets/figures/meta-agent-compact.svg">
+    <img src="assets/figures/meta-agent.svg" width="100%" alt="Meta-Agent = (Meta-Model + Agent Harness) × Discovery Harness">
+  </picture>
+</p>
+
 <div align="center">
 
-<img src="assets/logos/openrsi-logo.svg" width="560" alt="OpenRSI by Frontis">
-
-**Making “AI improving AI” executable, measurable, and reproducible.**
-
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg)](LICENSE)
-[![arXiv](https://img.shields.io/badge/arXiv-2607.28568-b31b1b.svg)](https://arxiv.org/abs/2607.28568)
-[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-00C1D4.svg)](https://openreview.net/forum?id=nSuEq47kb9)
-[![Hugging Face Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Paper-2607.28568-yellow)](https://huggingface.co/papers/2607.28568)
-[![Project Page](https://img.shields.io/badge/%F0%9F%8C%90%20Project-Page-blue)](https://frontisai.github.io/OpenRSI/)
-
-[![Collection](https://img.shields.io/badge/%F0%9F%A4%97%20Collection-Frontis--MA1-yellow)](https://huggingface.co/collections/FrontisAI/frontis-ma1)
-[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-Frontis--MA1--35B-yellow)](https://huggingface.co/FrontisAI/Frontis-MA1-35B)
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-OpenMLE--Tasks-yellow)](https://huggingface.co/datasets/FrontisAI/OpenMLE-Tasks)
-
-[📖 OpenRSI](#openrsi) · [🚀 Frontis-MA1](#frontis-ma1) · [🧩 OpenMLE](#openmle) · [📊 Results](#results) · [✨ Getting Started](#getting-started) · [🤝 Contribute](#contribute)
-
-> **FIRST RELEASE · MACHINE LEARNING ENGINEERING**<br>
-> **Frontis-MA1 + OpenMLE**
+[Website](https://frontisai.github.io/OpenRSI/) &ensp; [Meta-Model](#meta-model) &ensp; [Agent&nbsp;Harness](#agent-harness) &ensp; [Discovery&nbsp;Harness](#discovery-harness) &ensp; [Getting&nbsp;Started](#getting-started) &ensp; [Contribute](#contribute)&nbsp;&ensp;&nbsp;[Citations](#citations)
 
 </div>
 
-## 📰 News
+**OpenRSI** is [Frontis AI](https://frontis.cn/)’s open research initiative on recursive self-improvement. Through **meta-evolution**, agents learn from past experiments to improve AI systems on new tasks.
 
-- **[2026-12-18]** 🎉 **OpenMLE**, the technical paper behind **Frontis-MA1**, and **EDL**, the technique behind the **OpenMLE-Evo** upgrade, have been accepted to **ICLR 2027**. [OpenMLE](https://openreview.net/forum?id=nSuEq47kb9) · [EDL](https://openreview.net/forum?id=yItsSosC14)
-- **[2026-12-14]** 🧪 We released [RSI-Rewardbench](https://frontisai.github.io/RSI-Rewardbench/), a 576-pair benchmark evaluating whether models can judge AI research before execution, built from real agent runs on 31 public AI-for-AI benchmarks ([code](https://github.com/FrontisAI/RSI-Rewardbench)).
-- **[2026-12-09]** 🧩 **Evidence-Driven Discovery Loops (EDL)** are now part of OpenRSI: code and quickstart in [EDL/README.md](EDL/README.md), covering MLE-Lite, AI4AI-Bench, and nanoGPT.
-- **[2026-08-25]** 🎉 **EEMA (Experience-Evolving Meta Agents)**, a foundational technology behind **OpenMLE-Evo**, has been accepted to the **EMNLP 2026 Main Track** ([paper](https://aclanthology.org/2026.emnlp-main.873/)). Congratulations to our collaborators! The related task-specific skills have been updated in [OpenMLE-Evo/skills](OpenMLE-Evo/skills/).
-- **[2026-08-09]** 🧰 We open-sourced [OpenMLE Sandbox](OpenMLE-Gym/openmle-sandbox/README.md), the self-hosted distributed code-execution and automatic-evaluation backend for **OpenMLE-Evo** and **OpenMLE-RL**, with CPU/GPU job scheduling and optional multi-controller routing.
-- **[2026-07-31]** 🎉 First OpenRSI release: **Frontis-MA1** ([35B](https://huggingface.co/FrontisAI/Frontis-MA1-35B) / [30B](https://huggingface.co/FrontisAI/Frontis-MA1-30B), with [GGUF](https://huggingface.co/collections/FrontisAI/frontis-ma1) derivatives), the **OpenMLE** stack (Gym / RL / Evo), and the [OpenMLE Tasks](https://huggingface.co/datasets/FrontisAI/OpenMLE-Tasks) and [OpenMLE SFT Traces](https://huggingface.co/datasets/FrontisAI/OpenMLE-SFT-Traces) datasets.
-- **[2026-06-25]** 📚 We released our RSI survey: [*Self-Improving Agents in the Era of Experience: A Survey of Self- to Meta-Evolution*](https://openreview.net/pdf?id=IUltZSgLMm) ([paper list](https://github.com/FrontisAI/Awesome-Self-Improving-Agents)) — the conceptual roadmap from self-evolution to meta-evolution behind OpenRSI.
-- **[2026-06-23]** 📄 We released **NatureBench**: [*NatureBench: Can Coding Agents Match the Published SOTA of Nature-Family Papers?*](https://arxiv.org/abs/2606.24530) ([code](https://github.com/FrontisAI/NatureBench)) — a benchmark testing whether coding agents can match the published SOTA of Nature-family papers, later used as the held-out transfer benchmark for RSI.
+For example, the Meta-Model proposes a lower learning rate. The Agent Harness tests it and reports accuracy. The Discovery Harness compares runs and decides whether to keep tuning or switch optimizers.
 
-<a id="openrsi"></a>
+<a id="-news"></a>
 
-## 📖 OpenRSI
+## News
 
-OpenRSI is Frontis's open initiative for turning “AI improving AI” into an executable engineering problem. It develops AI4AI systems through three connected routes:
-
-- **AI4AI foundation models** that internalize reusable research processes
-- **World models and research taste** that identify where additional compute is worth spending
-- **Open tasks, environments, and evaluations** that convert real research into scalable training and search pipelines
-
-Search produces experience, experience enters training, and trained models return to search and evaluation. The goal is not a one-off benchmark result, but to make each generation of AI R&D **faster, more efficient, and more capable** in ways that are verifiable and attributable.
-
-> **OpenRSI makes the rate of improvement itself an optimization target.**
-
-The mechanism ladder moves from **Evolution** to **Self-Evolution**, **Meta-Evolution**, and ultimately RSI. OpenRSI begins with Meta-Evolution—training the improver itself in bounded, executable domains—without claiming that general recursive self-improvement has been solved.
-
-<p align="center">
-  <img src="assets/figures/paper-figure-positioning.jpg" width="96%" alt="OpenRSI positioning: AI4AI, OpenMLE, and the mechanism hierarchy from evolution to RSI">
-</p>
-
-<a id="frontis-ma1"></a>
-
-## 🚀 Frontis-MA1: The First OpenRSI Release
-
-Our first executable domain is **machine learning engineering (MLE)**. MLE provides a concrete setting in which an AI system can draft, improve, debug, and recombine programs; execute them; observe measurable feedback; and learn from the resulting trajectories.
-
-<!-- GitHub only plays videos uploaded via the web editor (user-attachments URL on its own line).
-     To update: drag the new mp4 into any GitHub comment/edit box and paste the generated URL here. -->
-
-https://github.com/user-attachments/assets/176247a4-c28e-4e30-b65e-45873a7ae946
-
-<p align="center">
-  <sub>Video not playing? <a href="docs/assets/videos/frontis-ma1-openmle-release-teaser.mp4">Download the full-quality release video</a> or watch it on the <a href="https://frontisai.github.io/OpenRSI/">project page</a>.</sub>
-</p>
-
-The first release introduces:
-
-- **OpenMLE**, an open full-stack system for executable RSI research in MLE.
-- **Frontis-MA1**, a post-trained AI4AI model that acts as a meta-evolution agent for MLE.
-- **OpenMLE Tasks**, executable task artifacts and construction pipelines for training and evaluation.
-
-### Paper
-
-**[Frontis-MA1: Training an AI4AI Model towards Recursive Self-Improvement in Machine Learning Engineering](https://arxiv.org/abs/2607.28568)**
-
-**ICLR 2027 paper:** [OpenMLE: Training LLMs for Evolutionary Search in Machine Learning Engineering](https://openreview.net/forum?id=nSuEq47kb9)
-
-[📄 arXiv](https://arxiv.org/abs/2607.28568) · [🤗 Hugging Face Papers](https://huggingface.co/papers/2607.28568) · [OpenReview](https://openreview.net/forum?id=nSuEq47kb9)
+- **Dec 18, 2026** · [OpenMLE](https://openreview.net/forum?id=nSuEq47kb9) and [EDL](https://openreview.net/forum?id=yItsSosC14) were accepted at **ICLR 2027**.
+- **Dec 14, 2026** · We released [RSI-Rewardbench](https://frontisai.github.io/RSI-Rewardbench/) with 576 experiment pairs from 31 benchmarks.
+- **Dec 9, 2026** · [EDL](EDL/) joined OpenRSI with examples for MLE-Lite, AI4AI-Bench, and nanoGPT.
+- **Aug 25, 2026** · [Experience-Evolving Meta Agents](https://aclanthology.org/2026.emnlp-main.873/) was accepted to the **EMNLP 2026 Main Track**.
+- **Aug 9, 2026** · We open-sourced [OpenMLE Sandbox](OpenMLE-Gym/openmle-sandbox/) for distributed code execution and evaluation.
 
 <details>
-<summary><strong>Abstract</strong></summary>
+<summary>Earlier updates</summary>
 
-Recursive self-improvement (RSI) requires AI systems that improve the process of building AI (i.e., AI4AI); machine learning engineering (MLE) offers a concrete, executable testbed for studying this capability.
-
-We introduce OpenMLE, an open full-stack system for RSI research in MLE, spanning verifiable task environments with execution feedback (OpenMLE-Gym), operator learning (OpenMLE-RL), and long-horizon search (OpenMLE-Evo). On this stack we post-train Frontis-MA1 (35B) as a meta-evolution agent for MLE, aligning post-training and inference around four atomic program-evolution operators (Draft, Improve, Debug, Crossover): the same operators are trained via execution-grounded SFT and RL on data deduplicated against all evaluation benchmarks, then composed into long-horizon search, coupling learning and evolution in a single loop.
-
-On MLE-Bench Lite under a 12-hour per-task budget on one RTX 4090 capped at 12 GB VRAM, Frontis-MA1 (35B) improves Medal Average from 39.39% to 60.61% over its base model with OpenMLE-Evo, and reaches 71.21% with OpenMLE-Evo-Max (benchmark-independent experience priors and asynchronous search), exceeding GPT-5.5 + Codex and approaching GPT-5.6 Sol and the 2.8T Kimi K3.
-
-On held-out NatureBench Lite, both components transfer: with the framework fixed, swapping in the trained model raises Match-SOTA from 50% to 70%; with the model fixed, swapping in OpenMLE-Evo raises it from 20% to 50%.
-
-We release the model weights and the full OpenMLE stack to enable reproducible research on executable AI4AI toward RSI.
+- **Jul 31, 2026** · We released [Frontis-MA1](https://huggingface.co/collections/FrontisAI/frontis-ma1), the [OpenMLE stack](#openmle), and the [task and training datasets](docs/release.md).
+- **Jun 25, 2026** · We published our [survey of self-improving agents](#survey).
+- **Jun 23, 2026** · We released [NatureBench](https://frontisai.github.io/NatureBench/) to test whether coding agents can match published scientific results.
 
 </details>
 
+<a id="research"></a>
+<a id="meta-model"></a>
+
+## <img src="assets/figures/meta-model.svg" width="40" align="absmiddle" alt=""> Meta-Model
+
+*How much does training improve the model when the search system stays the same?*
+
 <a id="openmle"></a>
+<a id="frontis-ma1"></a>
 
-## 🧩 OpenMLE: The Executable Stack
+### [OpenMLE & Frontis-MA1](https://frontisai.github.io/OpenRSI/frontis-ma1.html) · ICLR 2027
 
-OpenMLE aligns post-training and inference around a shared action space. The same program-evolution operators are learned from execution-grounded data and composed into long-horizon search.
-
-| Component | Role | Entry point |
-| --- | --- | --- |
-| **OpenMLE-Gym** | Build, describe, execute, and quality-check verifiable MLE task packages | [`OpenMLE-Gym/`](OpenMLE-Gym/) |
-| **OpenMLE-RL** | Learn program-evolution operators through execution-grounded SFT and online RL | [`OpenMLE-ERL/SFT/`](OpenMLE-ERL/SFT/) · [`OpenMLE-ERL/RL/`](OpenMLE-ERL/RL/) |
-| **Frontis-MA1** | Apply the learned operators as a meta-evolution agent for MLE | [35B](https://huggingface.co/FrontisAI/Frontis-MA1-35B) · [30B](https://huggingface.co/FrontisAI/Frontis-MA1-30B) |
-| **OpenMLE-Evo** | Compose the operators into standard or asynchronous long-horizon search | [`OpenMLE-Evo/`](OpenMLE-Evo/) |
-
-OpenMLE-Evo-Max is the asynchronous multi-GPU search profile inside `OpenMLE-Evo`, not a separate source tree. OpenMLE-RL ships in the [`OpenMLE-ERL/`](OpenMLE-ERL/) directory, which bundles both of its stages: execution-grounded SFT and online RL.
-
-Distributed code execution and automatic evaluation for OpenMLE-Evo and OpenMLE-ERL are provided by [OpenMLE Sandbox](OpenMLE-Gym/openmle-sandbox/README.md), which is maintained as part of OpenMLE-Gym.
-
-### Trainable Atomic Operators
-
-| Operator | Function |
-| --- | --- |
-| **Draft** | Generate a program from scratch. |
-| **Improve** | Refine a parent program using execution feedback. |
-| **Debug** | Repair a failing program. |
-| **Crossover** | Recombine two parent programs. |
+OpenMLE gives agents machine learning tasks and scores their submissions. Frontis-MA1 learns from this feedback to **draft** a program, **improve** it, **debug** a failure, or combine two programs through **crossover**.
 
 <p align="center">
-  <img src="assets/figures/paper-figure-openmle-framework.png" width="96%" alt="OpenMLE framework: trainable atomic operators, evolutionary inference, SFT, and online RL">
+  <a href="assets/figures/frontis-ma1-fig1.png"><img src="assets/figures/frontis-ma1-fig1.png" width="100%" alt="MLE-Bench Lite medal rates across model and harness combinations, with each model’s best score plotted against parameter count."></a><br>
+  <sub><a href="https://arxiv.org/pdf/2607.28568#page=1">Frontis-MA1 · Figure 1</a> · MLE-Bench Lite medal rates by model and harness (left) and by model size (right).</sub>
 </p>
 
 <a id="results"></a>
 
-## 📊 Results
+On 22 MLE-Bench Lite tasks, the medal rate rose from **39.39%** for Qwen3.6-35B-A3B to **60.61%** for Frontis-MA1-35B. Both used OpenMLE-Evo with 12 hours of sandbox time per task.
 
-On MLE-Bench Lite, Frontis-MA1 and OpenMLE separate model improvement from search-system improvement through controlled comparisons:
+[Paper](https://openreview.net/forum?id=nSuEq47kb9) · [Code](OpenMLE-ERL/) · [Weights](https://huggingface.co/collections/FrontisAI/frontis-ma1) · [Data](https://huggingface.co/datasets/FrontisAI/OpenMLE-SFT-Traces)
 
-| Finding | Controlled comparison | Result |
-| --- | --- | ---: |
-| **Post-training gain** | Base model → Frontis-MA1-35B, OpenMLE-Evo fixed | **39.39% → 60.61%** Medal Average |
-| **End-to-end system** | Frontis-MA1-35B + OpenMLE-Evo-Max | **71.21%** Medal Average |
-| **Held-out model transfer** | Model swapped, NatureBench adapter fixed | **50% → 70%** Match-SOTA |
-| **Held-out framework transfer** | Framework swapped, base model fixed | **20% → 50%** Match-SOTA |
+<details>
+<summary>Training, search, and full results</summary>
 
-These are **model–harness results**, not standalone one-shot model scores. The OpenMLE-Evo-Max result changes the search system through benchmark-independent experience priors and asynchronous search, and should not be interpreted as a pure model gain.
+OpenMLE uses [supervised fine-tuning](OpenMLE-ERL/SFT/) and [reinforcement learning](OpenMLE-ERL/RL/) to teach the same four operations that the model uses during search. [Training data and method](docs/training.md)
+
+With the same Frontis-MA1-35B checkpoint, OpenMLE-Evo-Max reached a **71.21%** medal rate. This configuration also changes the search system, adding experience from other tasks and asynchronous multi-GPU search. [Controlled comparisons and evaluation protocol](docs/results.md)
+
+The [technical report](https://arxiv.org/abs/2607.28568) covers both the [30B](https://huggingface.co/FrontisAI/Frontis-MA1-30B) and [35B](https://huggingface.co/FrontisAI/Frontis-MA1-35B) models. The [release guide](docs/release.md) lists BF16 and GGUF weights, training traces, and task packages.
+
+</details>
+
+### [NatureBench](https://frontisai.github.io/NatureBench/)
+
+NatureBench tests whether coding agents can match or surpass published results on **90 scientific tasks** drawn from papers in Nature journals.
 
 <p align="center">
-  <img src="assets/figures/frontis-ma1-results.jpg" width="98%" alt="Frontis-MA1 and OpenMLE-Evo results on MLE-Bench Lite across models and harnesses">
+  <a href="assets/figures/naturebench-fig1.png"><img src="assets/figures/naturebench-fig1.png" width="100%" alt="NatureBench covers cellular omics, protein biology, biomedical modeling, physical modeling, molecular design, and relational reasoning. The chart ranks 12 models by how often they surpassed published results."></a><br>
+  <sub><a href="https://arxiv.org/pdf/2606.24530#page=1">NatureBench · Figure 1</a> · Examples from all six domains and the Surpass-SOTA leaderboard for the full benchmark.</sub>
 </p>
 
-See [`docs/results.md`](docs/results.md) for the complete controlled-comparison tables, evaluation protocol, search-efficiency study, long-horizon cases, and interpretation boundaries.
+In a separate [NatureBench Lite evaluation](docs/results.md#transfer-to-naturebench-lite), Frontis-MA1-35B matched or exceeded published results on **7 of 10** held-out tasks. Its base model did so on **5 of 10** with the same search adapter.
 
-## 📦 Releases
+[Paper](https://arxiv.org/abs/2606.24530) · [Code](https://github.com/FrontisAI/NatureBench)
 
-| Artifact | Release | Contents |
-| --- | --- | --- |
-| **Frontis-MA1 Collection** | [Collection](https://huggingface.co/collections/FrontisAI/frontis-ma1) | All Frontis-MA1 models and OpenMLE datasets in one place |
-| **Frontis-MA1-35B** | [Model weights](https://huggingface.co/FrontisAI/Frontis-MA1-35B) · [GGUF](https://huggingface.co/FrontisAI/Frontis-MA1-35B-GGUF) | Canonical BF16 model and GGUF derivative |
-| **Frontis-MA1-30B** | [Model weights](https://huggingface.co/FrontisAI/Frontis-MA1-30B) · [GGUF](https://huggingface.co/FrontisAI/Frontis-MA1-30B-GGUF) | Canonical BF16 model and GGUF derivative |
-| **OpenMLE SFT Traces** | [Dataset](https://huggingface.co/datasets/FrontisAI/OpenMLE-SFT-Traces) | Supervised trajectories used by Frontis-MA1 |
-| **OpenMLE Tasks** | [Dataset](https://huggingface.co/datasets/FrontisAI/OpenMLE-Tasks) | Audited task inventory and releasable task artifacts |
-| **OpenMLE-Gym** | [`OpenMLE-Gym/`](OpenMLE-Gym/) | Task construction and evaluation source |
-| **OpenMLE-RL** | [`OpenMLE-ERL/`](OpenMLE-ERL/) | SFT and reinforcement-learning source |
-| **OpenMLE-Evo** | [`OpenMLE-Evo/`](OpenMLE-Evo/) | Search runtime and benchmark adapters |
-| **Evidence-Driven Discovery Loops (EDL)** | [Code and quickstart](EDL/README.md) | Uses past trials to choose the next experiment on MLE-Lite, AI4AI-Bench and nanoGPT. |
+<a id="agent-harness"></a>
 
-See [`docs/release.md`](docs/release.md) for the full artifact map, source boundaries, and external runtime requirements.
+## <img src="assets/figures/agent-harness.svg" width="40" align="absmiddle" alt=""> Agent Harness
 
-<a id="getting-started"></a>
+*Can the same model earn more medals with the right tools and skills?*
 
-## ✨ Getting Started
+<a id="eema"></a>
+
+### [Experience-Evolving Meta Agents (EEMA)](OpenMLE-Evo/skills/) · EMNLP 2026
+
+EEMA turns past experiments and recurring errors into reusable skills, such as checking the required columns before writing a submission.
+
+On MLE-Bench Lite, GPT-5.4-medium earned medals on **17 of 22 tasks** with EEMA, up from **11** with the same 12-hour budget per task. In a separate test, adding only the failure-prevention skill raised execution success from **81.4%&nbsp;to&nbsp;88.9%**.
+
+[Paper](https://aclanthology.org/2026.emnlp-main.873/) · [Code](OpenMLE-Evo/tts_search/task_skill_guidance.py)
+
+### [OpenMLE Sandbox](OpenMLE-Gym/openmle-sandbox/)
+
+OpenMLE-Gym pairs each task with an evaluator. The sandbox runs the proposed code in an isolated **CPU or GPU** container, scores the submission, and returns logs the agent can use to debug the next attempt.
+
+[Guide](OpenMLE-Gym/openmle-sandbox/README.md#cluster-deployment) · [Code](OpenMLE-Gym/) · [Data](https://huggingface.co/datasets/FrontisAI/OpenMLE-Tasks)
+
+<a id="discovery-harness"></a>
+
+## <img src="assets/figures/discovery-harness.svg" width="40" align="absmiddle" alt=""> Discovery Harness
+
+*Can an agent find better solutions sooner by learning from earlier trials?*
+
+### [Evidence-Driven Discovery Loops (EDL)](EDL/) · ICLR 2027
+
+A change can improve its parent program and still fall short of the best score so far. EDL tracks both outcomes, along with failures and cost, to choose which programs to build on.
+
+<p align="center">
+  <a href="assets/figures/edl-fig1.png"><img src="assets/figures/edl-fig1.png" width="100%" alt="EDL uses trial history to select the next experiment. Four panels show results on nanoGPT, MLE-Lite, AI4AI-Bench, and NatureBench Lite."></a><br>
+  <sub><a href="https://arxiv.org/pdf/2612.26017#page=1">EDL · Figure 1</a> · The discovery loop and its results across four benchmarks with DeepSeek V4.1 Flash.</sub>
+</p>
+
+On AI4AI-Bench, EDL with DeepSeek-V4.1-Flash outscored a single Claude Code session on **7&nbsp;of&nbsp;8 tasks**.
+
+[Paper](https://openreview.net/forum?id=yItsSosC14) · [Code](OpenMLE-Evo/) · [Demo](EDL/README.md#try-it-on-cpu)
+
+### [RSI-Rewardbench](https://frontisai.github.io/RSI-Rewardbench/)
+
+RSI-Rewardbench tests whether a model can predict which of two experiments will work better before running either one. It contains **576 pairs** from real agent runs on 31 benchmarks.
+
+<p align="center">
+  <a href="assets/figures/rsi-rewardbench-leaderboard.png"><img src="assets/figures/rsi-rewardbench-leaderboard.png" width="100%" alt="RSI-Rewardbench ranks 16 models on 576 experiment pairs. GPT 6.3 Astra xhigh leads at 66.3% accuracy. On 67 pairs, every model was wrong."></a><br>
+  <sub><a href="https://frontisai.github.io/RSI-Rewardbench/#leaderboard">RSI-Rewardbench · Leaderboard</a> · The best of 16 models reached 66.3% accuracy, compared with 44.1% for random guesses.</sub>
+</p>
+
+In a separate study on MLE Lite, GPT 6.1 Sol picked one of four Frontis-MA1-35B proposals to run at each step. Compared with running a single proposal directly, this raised the share of valid trials from **51%&nbsp;to&nbsp;83%** within the same 12-hour budget.
+
+[Study](https://frontisai.github.io/RSI-Rewardbench/blog/) · [Code](https://github.com/FrontisAI/RSI-Rewardbench)
+
+## Survey
+
+[**Self-Improving Agents in the Era of Experience**](https://openreview.net/forum?id=IUltZSgLMm) traces how agents use experience to improve on one task and how they learn to improve across tasks. [Reading list](https://github.com/FrontisAI/Awesome-Self-Improving-Agents)
+
+## Getting Started
+
+### Inspect three trials on CPU
+
+This EDL example uses three synthetic Model Soup trials and the Python 3.11+ standard library. It runs locally without a GPU, model weights, or an API key.
 
 ```bash
 git clone https://github.com/FrontisAI/OpenRSI.git
-cd OpenRSI
+cd OpenRSI/EDL
+PYTHONPATH=ai4ai-bench python3 examples/inspect_trials.py
 ```
 
-OpenRSI contains several independently runnable stages rather than one synthetic top-level command. Each component manages its own environment and dependencies — start from the one that matches your goal:
+Look at the `outcome` and `new best` columns. Trials 1 and 2 both improve on their parent, but only trial 1 sets a new best. Trial 3 fails evaluation and stays in the history as `invalid`.
 
-| Goal | Start here |
+### Run a real experiment
+
+The [NatureBench walkthrough](OpenMLE-Evo/benchmarks/naturebench_local_quick/README.md) runs a search on a scientific task using a model endpoint. Start with `--smoke` to generate and evaluate one candidate, then [inspect a longer run](OpenMLE-Evo/benchmarks/naturebench_local_quick/RESULTS.md). The local runner executes model-generated code with your user permissions. Review the [execution environment](OpenMLE-Evo/benchmarks/naturebench_local_quick/README.md#security-boundary) before running it.
+
+### Work on a component
+
+Each component has its own setup instructions. The [release guide](docs/release.md) lists the datasets, model weights, and external services needed for each workflow.
+
+| Module | Where to start |
 | --- | --- |
-| Construct or evaluate executable task packages | [`OpenMLE-Gym/README.md`](OpenMLE-Gym/README.md) |
-| Generate or select SFT data and launch supervised training | [`OpenMLE-ERL/SFT/README.md`](OpenMLE-ERL/SFT/README.md) |
-| Configure and launch execution-grounded RL | [`OpenMLE-ERL/RL/README.md`](OpenMLE-ERL/RL/README.md) |
-| Run OpenMLE-Evo or a benchmark adapter | [`OpenMLE-Evo/README.md`](OpenMLE-Evo/README.md) |
-
-### Quick Start: Run One NatureBench Case Locally
-
-Run a real OpenMLE-Evo search and evaluation loop on
-`s42256-023-00611-x` (Categorical Counterfactual Outcome Estimation). The
-following smoke profile generates and evaluates one candidate; task data,
-generated code, and evaluation stay on the local machine.
-
-```bash
-# Continue from the Getting Started commands above.
-cd ..
-git clone https://github.com/FrontisAI/NatureBench.git
-cd OpenRSI/OpenMLE-Evo
-
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-conda env create -f environments/naturebench-local.yml
-
-export PRIMARY_KEY='your-api-key'
-.venv/bin/python scripts/run_naturebench_local.py \
-  --naturebench-repo ../../NatureBench \
-  --conda-env naturebench-local \
-  --model-base-url https://model.example/v1 \
-  --model-id served-model-name \
-  --smoke
-```
-
-The same runner also supports local or remote SGLang endpoints. Remove
-`--smoke` for the full single-task search profile. See the
-[local NatureBench tutorial](OpenMLE-Evo/benchmarks/naturebench_local_quick/README.md)
-for SGLang commands, the four-hour search budget, advanced overrides, and the
-local-execution security boundary, then read the
-[example trajectory analysis](OpenMLE-Evo/benchmarks/naturebench_local_quick/RESULTS.md)
-for score attribution and optimization dynamics.
-
-Model weights, task artifacts, training corpora, external benchmark environments, service credentials, and private infrastructure configuration are distributed separately from this source repository.
-
-## 🗂️ Repository Contents
-
-```text
-.
-├── assets/                  # Figures and Frontis branding
-├── docs/                    # Project page, results, training, and release scope
-├── OpenMLE-Gym/             # Executable task construction and evaluation
-├── OpenMLE-ERL/
-│   ├── SFT/                 # Rollout collection, selection, and SFT
-│   └── RL/                  # Execution-grounded reinforcement learning
-├── OpenMLE-Evo/             # Long-horizon search and benchmark adapters
-├── EDL/                     # Evidence-Driven Discovery Loops
-├── LICENSE
-└── NOTICE
-```
-
-## 📚 Documentation
-
-| Document | Contents |
-| --- | --- |
-| [Interactive project page](https://frontisai.github.io/OpenRSI/) | Visual overview, release artifacts, results, and project video |
-| [`docs/results.md`](docs/results.md) | Result tables, evaluation protocol, and comparison boundaries |
-| [`docs/training.md`](docs/training.md) | Task pipeline, supervised corpus, and reinforcement-learning summary |
-| [`docs/release.md`](docs/release.md) | Public artifact map, dependencies, and release boundaries |
-| [`OpenMLE-Gym/docs/usage.md`](OpenMLE-Gym/docs/usage.md) | Task construction, metadata, evaluation, and smoke workflow |
-| [`OpenMLE-ERL/SFT/docs/usage.md`](OpenMLE-ERL/SFT/docs/usage.md) | Rollout generation, selection, and supervised training |
-| [`OpenMLE-ERL/RL/docs/usage.md`](OpenMLE-ERL/RL/docs/usage.md) | RL configuration, launch profiles, and validation |
-| [`OpenMLE-Evo/docs/usage.md`](OpenMLE-Evo/docs/usage.md) | Installation, configuration, launch, resume, and outputs |
-| [`OpenMLE-Evo/docs/validation.md`](OpenMLE-Evo/docs/validation.md) | Source-level and runtime validation boundary |
+| **Meta-Model** | [Prepare training examples and run SFT](OpenMLE-ERL/SFT/docs/usage.md) · [Train with execution feedback](OpenMLE-ERL/RL/docs/usage.md) |
+| **Agent Harness** | [Build and evaluate tasks](OpenMLE-Gym/docs/usage.md) · [Test the sandbox](OpenMLE-Gym/openmle-sandbox/README.md#run-the-titanic-end-to-end-test) · [Explore skills](OpenMLE-Evo/skills/) |
+| **Discovery Harness** | [Run OpenMLE-Evo](OpenMLE-Evo/docs/usage.md) · [Validate a run](OpenMLE-Evo/docs/validation.md) · [Reproduce EDL experiments](EDL/README.md#run-an-experiment) |
 
 <a id="contribute"></a>
 
-## 🤝 Build OpenRSI with Us
+## Contributing
 
-OpenRSI is intended to be built in the open. We welcome contributions that make AI4AI research more executable and more reproducible:
+We welcome new tasks, environments, evaluation methods, and reproductions. [Open an issue](https://github.com/FrontisAI/OpenRSI/issues) with the research question, the setup you used, and how you measured the result.
 
-- Real research tasks, isolated environments, and verifiable evaluators
-- Research trajectories, experience corpora, and deduplication methods
-- Operator learning, long-horizon search, and credit-assignment methods
-- AI4AI world models and rewards for research judgment
-- Transfer benchmarks and executable industrial-domain problems
+<a id="citation"></a>
 
-[Open an issue](https://github.com/FrontisAI/OpenRSI/issues) to propose a task, method, benchmark, reproduction, or collaboration.
+## Citations
 
-## 🎈 Citation
+Expand a title to copy its BibTeX entry. For OpenMLE Sandbox, cite OpenMLE.
 
-**Frontis-MA1: Training an AI4AI Model towards Recursive Self-Improvement in Machine Learning Engineering**
+<details>
+<summary>OpenMLE · ICLR 2027</summary>
+
+The [OpenMLE](https://openreview.net/forum?id=nSuEq47kb9) entry uses the author list from the [Frontis-MA1 technical report](https://arxiv.org/abs/2607.28568).
+
+```bibtex
+@inproceedings{yang2027openmle,
+  title={OpenMLE: Training LLMs for Evolutionary Search in Machine Learning
+         Engineering},
+  author={Junlin Yang and Che Jiang and Yu Fu and Tianwei Luo and Can Ren and
+          Weizhi Wang and Kaikai Zhao and Hongyi Liu and Yuxin Zuo and Yuru
+          Wang and Yuchen Fan and Kai Tian and Zhenzhao Yuan and Xiaojian Lin
+          and Li Sheng and Rushi Qiang and Guoli Jia and Xingtai Lv and Ermo
+          Hua and Dianqiao Lei and Youbang Sun and Ning Ding and Bowen Zhou and
+          Kaiyan Zhang},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027},
+  url={https://openreview.net/forum?id=nSuEq47kb9}
+}
+```
+
+</details>
+
+<details>
+<summary>Frontis-MA1 · Technical report</summary>
 
 ```bibtex
 @misc{yang2026frontisma1trainingai4aimodel,
-  title={Frontis-MA1: Training an AI4AI Model towards Recursive Self-Improvement in Machine Learning Engineering},
-  author={Junlin Yang and Che Jiang and Yu Fu and Tianwei Luo and Can Ren and Weizhi Wang and Kaikai Zhao and Hongyi Liu and Yuxin Zuo and Yuru Wang and Yuchen Fan and Kai Tian and Zhenzhao Yuan and Xiaojian Lin and Li Sheng and Rushi Qiang and Guoli Jia and Xingtai Lv and Ermo Hua and Dianqiao Lei and Youbang Sun and Ning Ding and Bowen Zhou and Kaiyan Zhang},
+  title={Frontis-MA1: Training an AI4AI Model towards Recursive
+         Self-Improvement in Machine Learning Engineering},
+  author={Junlin Yang and Che Jiang and Yu Fu and Tianwei Luo and Can Ren and
+          Weizhi Wang and Kaikai Zhao and Hongyi Liu and Yuxin Zuo and Yuru
+          Wang and Yuchen Fan and Kai Tian and Zhenzhao Yuan and Xiaojian Lin
+          and Li Sheng and Rushi Qiang and Guoli Jia and Xingtai Lv and Ermo
+          Hua and Dianqiao Lei and Youbang Sun and Ning Ding and Bowen Zhou and
+          Kaiyan Zhang},
   year={2026},
   eprint={2607.28568},
   archivePrefix={arXiv},
@@ -278,15 +234,133 @@ OpenRSI is intended to be built in the open. We welcome contributions that make 
 }
 ```
 
+</details>
+
+<details>
+<summary>NatureBench · arXiv</summary>
+
+```bibtex
+@misc{wang2026naturebenchcodingagentsmatch,
+  title={NatureBench: Can Coding Agents Match the Published SOTA of
+         Nature-Family Papers?},
+  author={Yuru Wang and Lejun Cheng and Yuxin Zuo and Sihang Zeng and Bingxiang
+          He and Che Jiang and Junlin Yang and Yuchong Wang and Kaikai Zhao and
+          Weifeng Huang and Kai Tian and Zhenzhao Yuan and Jincheng Zhong and
+          Weizhi Wang and Ning Ding and Bowen Zhou and Kaiyan Zhang},
+  year={2026},
+  eprint={2606.24530},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2606.24530},
+}
+```
+
+</details>
+
+<details>
+<summary>EEMA · EMNLP 2026</summary>
+
+```bibtex
+@inproceedings{tian-etal-2026-eema,
+    title = "{EEMA}: Experience-Evolving Meta Agents for {A}uto{ML}",
+    author = "Tian, Kai  and
+      Wang, Weizhi  and
+      Zhao, Kaikai  and
+      Jiang, Che  and
+      Yang, Junlin  and
+      Yuan, Zhenzhao  and
+      Zhong, Jincheng  and
+      Jia, Guoli  and
+      Wang, Yuru  and
+      Long, Xinwei  and
+      Ding, Ning  and
+      Zhou, Bowen  and
+      Zhang, Kaiyan",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.873/",
+    doi = "10.18653/2026.emnlp-main.873",
+    pages = "20188--20212",
+    ISBN = "979-8-89176-459-0"
+}
+```
+
+</details>
+
+<details>
+<summary>Evidence-Driven Discovery Loops (EDL) · ICLR 2027</summary>
+
+```bibtex
+@inproceedings{fu2027evidence,
+  title={Evidence-Driven Discovery Loops for AI-Train-AI: From Trials to Better
+         Decisions},
+  author={Yu Fu and Weizhi Wang and Che Jiang and Yuru Wang and Junlin Yang and
+          Bowen Zhou and Kaiyan Zhang},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027},
+  url={https://openreview.net/forum?id=yItsSosC14},
+  eprint={2612.26017},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI}
+}
+```
+
+</details>
+
+<details>
+<summary>Self-Improving Agents in the Era of Experience · Survey</summary>
+
+```bibtex
+@article{jiang2026selfimprovingagents,
+  title={Self-Improving Agents in the Era of Experience: A Survey of Self- to
+         Meta-Evolution},
+  author={Che Jiang and Jincheng Zhong and Yu Fu and Kai Tian and Junlin Yang
+          and Kaikai Zhao and Yuchong Wang and Tianwei Luo and Weizhi Wang and
+          Yuxin Zuo and Guoli Jia and Xingtai Lv and Dianqiao Lei and Sihang
+          Zeng and Yuru Wang and Zhenzhao Yuan and Xinwei Long and Ermo Hua and
+          Can Ren and Xin Jiang and Shulei Xie and Yuanchun Zheng and Youbang
+          Sun and Biqing Qi and Ning Ding and Kaiyan Zhang and Bowen Zhou},
+  journal={OpenReview Archive},
+  year={2026},
+  url={https://openreview.net/pdf?id=IUltZSgLMm}
+}
+```
+
+</details>
+
+<details>
+<summary>RSI-Rewardbench · Dataset</summary>
+
+Please also credit the [source benchmarks](https://github.com/FrontisAI/RSI-Rewardbench/blob/main/data/v1/SOURCES.md) you use.
+
+```bibtex
+@misc{frontisai2026rsirewardbench,
+  title={{RSI-Rewardbench} v1.0},
+  author={{FrontisAI}},
+  year={2026},
+  howpublished={Dataset},
+  url={https://github.com/FrontisAI/RSI-Rewardbench/releases/tag/dataset-v1.0}
+}
+```
+
+</details>
+
 ## ⚖️ License
 
 Original OpenRSI and OpenMLE material in this repository is released under [CC BY-NC 4.0](LICENSE) for attribution-required, non-commercial use. Commercial use is not granted by this license.
 
 Original EDL code is available under the [MIT license](EDL/LICENSE). The [EDL license notes](EDL/README.md#license-and-citation) identify components with separate terms.
 
-Third-party components and dependencies retain their own terms; see [NOTICE](NOTICE).
+Third-party components and dependencies retain their own terms. See [NOTICE](NOTICE).
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 We thank the communities behind Qwen, SLIME, Ray, SGLang, Megatron-LM, Transformers, MLE-Bench, NatureBench, and the broader executable AI4AI ecosystem.
 
